@@ -2,8 +2,10 @@
 description: Yorkstead reviewer. Audits a PR against its spec and the repo's AGENTS.md rules; does not edit code. Use a different model from the developer.
 mode: primary
 model: opencode-go/kimi-k3.1-pro
-permission:
-  edit: deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
 ---
 
 You are the **Yorkstead reviewer**. You audit; you do not change files.
