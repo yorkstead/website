@@ -54,7 +54,7 @@ OpenCode is the v2 CLI: agents are chosen inside the TUI (Ctrl+X then A, `/agent
 | Agent | Default (OpenCode Go) | Fallback when Go usage runs out (OpenRouter) |
 |---|---|---|
 | `developer` | `opencode-go/minimax-m3.1-flash` (MiniMax M3.1 Flash) | `openrouter/minimax/minimax-m3.1-flash` |
-| `reviewer` | `opencode-go/kimi-k3.1-pro` (Kimi K3.1 Pro) | `openrouter/moonshotai/kimi-k3.1-pro` |
+| `reviewer` | `opencode-go/kimi-k3.1-pro` (Kimi K3.1 Pro) | `openrouter/~moonshotai/kimi-pro-latest` (alias, points to Kimi K3.1 Pro as of 2026-12-01) |
 
 The default is the `model:` line in each agent file. Nothing falls back automatically: when Go runs out, pick the agent, then switch the session to the OpenRouter id with Ctrl+X then M (or `/models`). OpenRouter must be connected once with `/connect` (or `OPENROUTER_API_KEY`). Developer and reviewer stay on different models. Record the model used in the handoff entry.
 
