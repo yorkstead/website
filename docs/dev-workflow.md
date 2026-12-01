@@ -44,8 +44,18 @@ One git worktree and one tmux window per spec, from `~/projects/<repo>`:
 ```bash
 git worktree add ../<repo>-NNN -b <branch> origin/<base>
 cd ../<repo>-NNN && bun install
-opencode --agent developer        # paste the packet
-opencode --agent reviewer         # after the PR opens, on a different model
+opencode                          # Ctrl+X then A (or /agents): pick developer, paste the packet
+opencode                          # after the PR opens, new session: pick reviewer
 ```
+
+OpenCode is the v2 CLI: agents are chosen inside the TUI (Ctrl+X then A, `/agents`, or Shift+Tab to cycle), not with a flag. To check setup in a repo, open `opencode` and run `/agents` (both `developer` and `reviewer` should be listed) and `/models` (the two Go ids below should be listed).
+
+### Models (Brandon, 2026-12-01)
+| Agent | Default (OpenCode Go) | Fallback when Go usage runs out (OpenRouter) |
+|---|---|---|
+| `developer` | `opencode-go/minimax-m3.1-flash` (MiniMax M3.1 Flash) | `openrouter/minimax/minimax-m3.1-flash` |
+| `reviewer` | `opencode-go/kimi-k3.1-pro` (Kimi K3.1 Pro) | `openrouter/~moonshotai/kimi-pro-latest` (alias, points to Kimi K3.1 Pro as of 2026-12-01) |
+
+The default is the `model:` line in each agent file. Nothing falls back automatically: when Go runs out, pick the agent, then switch the session to the OpenRouter id with Ctrl+X then M (or `/models`). OpenRouter must be connected once with `/connect` (or `OPENROUTER_API_KEY`). Developer and reviewer stay on different models. Record the model used in the handoff entry.
 
 Spec Kit commands are in `.opencode/commands/speckit.*.md`; the agents are in `.opencode/agents/`. To refresh Spec Kit: `uvx --from git+https://github.com/github/spec-kit.git@<tag> specify init --here --force --integration opencode --script sh`, then restore `.specify/memory/constitution.md` and check `git diff` before committing.
