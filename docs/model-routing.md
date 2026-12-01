@@ -2,7 +2,7 @@
 
 Roles are fixed in [`agent-roles.md`](agent-roles.md); this file only covers which model a role uses. Updated 2026-11-25.
 
-- Nothing switches models automatically. Whoever starts an OpenCode session picks the model (`opencode --agent developer -m <provider/model>`, or a `model:` line in the agent file once Brandon chooses defaults).
+- Defaults (Brandon, 2026-12-01) are the `model:` lines in `.opencode/agents/`: `developer` on `opencode-go/minimax-m3.1-flash`, `reviewer` on `opencode-go/kimi-k3.1-pro`. Nothing switches automatically: when OpenCode Go usage runs out, start the agent with the same model on OpenRouter (`-m openrouter/minimax/minimax-m3.1-flash` or `-m openrouter/moonshotai/kimi-k3.1-pro`). See `dev-workflow.md`.
 - Developer and reviewer must use **different** models, so review is independent.
 - Use a stronger reasoning model for architecture, security, auth, money, migrations, and hard debugging; a faster model is fine for narrow edits, formatting, and routine checks.
 - Record the choice in the handoff entry: role, model, reason, reviewer.

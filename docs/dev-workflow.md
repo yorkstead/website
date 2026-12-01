@@ -48,4 +48,12 @@ opencode --agent developer        # paste the packet
 opencode --agent reviewer         # after the PR opens, on a different model
 ```
 
+### Models (Brandon, 2026-12-01)
+| Agent | Default (OpenCode Go) | Fallback when Go usage runs out (OpenRouter) |
+|---|---|---|
+| `developer` | `opencode-go/minimax-m3.1-flash` (MiniMax M3.1 Flash) | `openrouter/minimax/minimax-m3.1-flash` |
+| `reviewer` | `opencode-go/kimi-k3.1-pro` (Kimi K3.1 Pro) | `openrouter/moonshotai/kimi-k3.1-pro` |
+
+The default is the `model:` line in each agent file. Nothing falls back automatically: when Go runs out, start the same agent with the OpenRouter id, for example `opencode --agent reviewer -m openrouter/moonshotai/kimi-k3.1-pro`. Developer and reviewer stay on different models. Record the model used in the handoff entry.
+
 Spec Kit commands are in `.opencode/commands/speckit.*.md`; the agents are in `.opencode/agents/`. To refresh Spec Kit: `uvx --from git+https://github.com/github/spec-kit.git@<tag> specify init --here --force --integration opencode --script sh`, then restore `.specify/memory/constitution.md` and check `git diff` before committing.
