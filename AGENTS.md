@@ -19,3 +19,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Yorkstead company context (read first)
+- **Business direction (Brandon, 2026-12-01):** Yorkstead finds gaps where no system exists, builds one engine for it, and licenses semi-proprietary versions to clients, one industry at a time with per-industry templates. Estate Closeout and TicketWrap are the model. Rework Flow is the generic engine shared with TicketWrap; the second industry is undecided. The old custom-build pricing is superseded. Do not invent pricing, commitments, or customer claims.
+- **How work gets done:** Brandon brainstorms with the project manager, the PM writes a Spec Kit spec under `specs/`, OpenCode implements (`developer` = opencode-go/minimax-m3.1-flash, `reviewer` = opencode-go/kimi-k3.1-pro; fallback to OpenRouter when Go runs out), then the PM double-checks against the spec before Brandon merges. Details: `docs/dev-workflow.md`.
+- **Hard rule:** every gate goes through Brandon. Agents never send communication outside Yorkstead (email, forms, texts, calls, posts). Only Brandon or Erica send. Drafts stay drafts until Brandon says they were sent.
+- **Contact facts:** sales email is `sales@yorkstead.com`; the only business phone is 720-460-9281 (older numbers are retired, never use them).
+- **Status:** yorkstead.com is a lean one-page, product-led site (spec 055, PR #145 merged 2026-12-02). The owner dashboard, auth, customer portal, public API routes, crons and analytics were removed; do not re-add them. Contact and nonprofit forms email Brandon via Resend with no database. This repo is public: no customer names, pricing, or private business detail.
