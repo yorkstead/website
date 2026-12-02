@@ -3,16 +3,19 @@ export const brand = {
   wordmark: "YORKSTEAD",
   domainSuffix: " SYSTEMS",
   siteURL: "https://www.yorkstead.com",
-  email: "hello@yorkstead.com",
+  email: "sales@yorkstead.com",
+  phoneDisplay: "720-460-9281",
+  phoneE164: "+17204609281",
   founder: "Brandon York",
-  descriptor: "Tailored business software and workflow systems",
-  audienceLine: "Tailored business software for manufacturing, logistics, warehousing, restaurants, ecommerce, and owner-led operations.",
-  positioning: "Tailored business software and workflow automation for manufacturing, logistics, warehousing, restaurants, ecommerce, and owner-led businesses. Own your system without mandatory subscriptions.",
-  promise: "Software suited to your actual operation, clear control over your system and data, and more time to run your business.",
-  socialTitle: "Yorkstead Systems | Software you buy once. Software you own.",
-  socialDescription: "Yorkstead Systems builds focused software around how your business actually operates and sells it as an asset you own, with no monthly fee to keep running.",
+  descriptor: "Software for the jobs nobody built software for",
+  audienceLine: "Licensed systems for the work an industry still does by hand.",
+  positioning: "Yorkstead Systems finds the step in a business that still runs on paper, texts and memory, builds the system for it, and licenses it to every business in that industry with the same gap.",
+  promise: "Software for the jobs nobody built software for.",
+  socialTitle: "Yorkstead Systems | Software for the jobs nobody built software for",
+  socialDescription: "We find work an industry still does by hand, build the system for it, and license it industry by industry. Estate Closeout for estate sale companies. TicketWrap for trades contractors.",
   emailFromName: "Brandon York | Yorkstead Systems",
-  serviceSignals: ["Operations", "Workflows", "Inventory", "Scheduling", "Logistics"],
+  serviceSignals: ["Find the gap", "Build the system", "License it"],
 } as const;
 
-export const brandMailto = `mailto:${brand.email}?subject=${encodeURIComponent("Project inquiry | Yorkstead Systems")}`;
+export const brandMailto = `mailto:${brand.email}?subject=${encodeURIComponent("Question for Yorkstead Systems")}`;
+export const brandPhoneHref = `tel:${brand.phoneE164}`;

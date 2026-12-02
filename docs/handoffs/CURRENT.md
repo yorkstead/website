@@ -1,3 +1,11 @@
+# Active work — Lean site and product-led repositioning (spec 055) — 2026-12-02
+
+- Branch `claude/project-thread-qtb9iv` from verified `origin/main` (`322d703fbf6479df28a751a72f13c73afa89fa43`). Spec: [`specs/055-lean-site-repositioning/`](../../specs/055-lean-site-repositioning/).
+- Owner request (project thread, 2026-12-02): reposition the site to the gap-to-licensed-product direction and make it as lean as possible, including removing the owner dashboard.
+- Change: site is now Home, Privacy, the business card routes (`/card`, `/c`, vCards) and the unlisted `/nonprofit` form. The dashboard, login, customer portal, every `/api` route, Vercel crons, analytics, PWA and all other public pages are removed; old public URLs redirect to home sections. Contact and nonprofit forms email Brandon through Resend; the site no longer touches a database. Production database untouched; migrations kept.
+- Verification: see `specs/055-lean-site-repositioning/verification.md`. Build stops on the pre-existing Next.js security-version notice after compiling all routes.
+- Still owner-side: copy review (D2–D4 in the spec), merge and deploy, then removing unused Vercel env vars and deciding the website Neon database's fate. Historical sections below describe code that no longer exists on this branch.
+
 # Active work — Retire remaining `4twentydev` references — 2026-11-25
 
 - Branch: `claude/project-thread-wgqi4o` from verified `origin/main` (`6a68894b405e862610b39f70d0cf874b77ccc732`).

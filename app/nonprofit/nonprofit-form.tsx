@@ -30,7 +30,7 @@ export function NonprofitForm() {
         {index === 2 && <fieldset className="mt-6"><legend className="text-sm font-medium">What food will you handle?</legend><div className="mt-3 grid gap-2 sm:grid-cols-2">{foodOptions.map(food => <label key={food} className="flex min-h-12 items-center gap-3 rounded-lg border p-3"><input type="checkbox" name="foods" value={food} className="size-5" />{food}</label>)}</div></fieldset>}
         {index === 3 && <p className="mt-6 rounded-lg bg-muted p-4 text-sm">Have a signed sponsorship agreement or IRS determination letter? You can arrange to share those with Brandon separately. Filling out this section is not a signature or confirmation of sponsorship.</p>}
       </section>)}
-      <p className="text-sm text-muted-foreground">Your answers go to Brandon’s private website dashboard. Only name and email are required. Answers are not saved until you send them; keep this page open while you work.</p>
+      <p className="text-sm text-muted-foreground">Your answers are emailed to Brandon. Only name and email are required. Answers are not saved until you send them; keep this page open while you work.</p>
       {result.message && <p role="alert" className="rounded-lg border border-destructive p-4">{result.message}</p>}
       <button disabled={pending} className="min-h-12 w-full rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:cursor-wait">{pending ? "Sending your answers…" : "Send my answers to Brandon"}</button>
     </fieldset>

@@ -15,10 +15,10 @@ export default function OpenGraphImage() {
           <img src={yorksteadDarkLogoDataUri} width={36} height={36} alt="" style={{ objectFit: "contain" }} />
           <div style={{ display: "flex", alignItems: "center", fontSize: 24, fontWeight: 700, letterSpacing: 7 }}>{brand.wordmark}<span style={{ color: "#22d3ee" }}>{brand.domainSuffix}</span></div>
         </div>
-        <div style={{ display: "flex", padding: "11px 16px", border: "1px solid #155e75", borderRadius: 999, color: "#67e8f9", fontSize: 14, letterSpacing: 3 }}>INDEPENDENT BUILDER</div>
+        <div style={{ display: "flex", padding: "11px 16px", border: "1px solid #155e75", borderRadius: 999, color: "#67e8f9", fontSize: 14, letterSpacing: 3 }}>DENVER, COLORADO</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 1040 }}>
-        <div style={{ color: "#22d3ee", fontSize: 19, letterSpacing: 5, textTransform: "uppercase" }}>Industrial software + workflow automation</div>
+        <div style={{ color: "#22d3ee", fontSize: 19, letterSpacing: 5, textTransform: "uppercase" }}>Estate Closeout · TicketWrap</div>
         <div style={{ display: "flex", marginTop: 26, fontSize: 68, fontWeight: 700, letterSpacing: -3, lineHeight: 1.03 }}>{brand.promise}</div>
         <div style={{ display: "flex", marginTop: 24, maxWidth: 920, color: "#a8b2c1", fontSize: 27, lineHeight: 1.35 }}>{brand.audienceLine}</div>
       </div>

@@ -1,0 +1,60 @@
+// The products shown on the homepage. Copy here is public: keep it to what the
+// product does today, with no pricing, client names, or customer data.
+export type ProductLink = { label: string; href: string };
+
+export type Product = {
+  id: string;
+  name: string;
+  audience: string;
+  status: "available" | "in-development";
+  summary: string;
+  links: ProductLink[];
+};
+
+export const products: Product[] = [
+  {
+    id: "estate-closeout",
+    name: "Estate Closeout",
+    audience: "For estate sale companies",
+    status: "available",
+    summary:
+      "Close out a sale without the spreadsheet. Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
+    links: [{ label: "Book a demo", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" }],
+  },
+  {
+    id: "ticketwrap",
+    name: "TicketWrap",
+    audience: "For HVAC, plumbing, electrical and fencing contractors",
+    status: "available",
+    summary:
+      "Techs add extra work on site. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
+    links: [
+      { label: "Try the demo", href: "https://field-closeout.vercel.app" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/ticketwrap-demo" },
+    ],
+  },
+  {
+    id: "rework-flow",
+    name: "Rework Flow",
+    audience: "For unplanned work in a shop or warehouse",
+    status: "in-development",
+    summary:
+      "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
+    links: [],
+  },
+];
+
+export const steps = [
+  {
+    title: "Find the gap",
+    body: "Work an industry still does by hand because no software covers it.",
+  },
+  {
+    title: "Build the system",
+    body: "One engine, set up for that industry's terms, steps and paperwork.",
+  },
+  {
+    title: "License it",
+    body: "Each business gets its own version with its name and rules, and its data stays its own.",
+  },
+] as const;

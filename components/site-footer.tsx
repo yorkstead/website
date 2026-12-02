@@ -1,23 +1,18 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-mark";
-import { brand } from "@/lib/brand";
+import { brand, brandMailto, brandPhoneHref } from "@/lib/brand";
 
-export function SiteFooter({ children, systemForm }: { children?: ReactNode; systemForm?: "core" | "ownership" }) {
+export function SiteFooter() {
   return (
-    <footer data-system-form={systemForm} className="relative border-t border-border px-5 py-8">
-      <div className="mx-auto grid max-w-7xl gap-5 text-xs text-muted-foreground lg:grid-cols-[auto_1fr] lg:items-center">
+    <footer className="relative border-t border-border px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <BrandLogo size={28} />
-          <div>
-            <span>© {new Date().getFullYear()} {brand.name}</span>
-            <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.16em] text-foreground/65">{brand.descriptor}</p>
-          </div>
+          <span>© {new Date().getFullYear()} {brand.name} · Denver, Colorado</span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:justify-self-end">
-          {children ?? <p>{brand.audienceLine}</p>}
-          <Link href="/packages" className="transition hover:text-foreground">Pricing & Model</Link>
-          <a href="/demos" className="transition text-primary/90 hover:text-primary font-medium">Walkthroughs</a>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href={brandPhoneHref} className="transition hover:text-foreground">{brand.phoneDisplay}</a>
+          <a href={brandMailto} className="transition hover:text-foreground">{brand.email}</a>
           <Link href="/privacy" className="transition hover:text-foreground">Privacy</Link>
         </div>
       </div>
