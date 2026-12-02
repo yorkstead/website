@@ -3,11 +3,7 @@ import { brand } from "@/lib/brand";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/account", "/dashboard", "/login", "/cmd", "/ctrl"],
-    },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${brand.siteURL}/sitemap.xml`,
     host: brand.siteURL,
   };

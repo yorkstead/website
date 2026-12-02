@@ -2,7 +2,7 @@
 
 Created 2026-11-25 (spec 054). Navigation aid only, not authorization to implement, merge, or deploy. Status is copied from each spec's own status line and may be stale; verify against merged PRs and `docs/handoffs/CURRENT.md`.
 
-**Next free number:** 055. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
+**Next free number:** 056. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
 
 **Reused numbers** (kept as-is; always cite the full folder name): 021, 036.
 
@@ -64,3 +64,4 @@ Created 2026-11-25 (spec 054). Navigation aid only, not authorization to impleme
 | [052-micro-interactions-public-demos](052-micro-interactions-public-demos/spec.md) | Slice 3 — Public Walkthroughs & Sandboxes Micro-Interactions |  |
 | [053-micro-interactions-dashboard](053-micro-interactions-dashboard/spec.md) | Slice 4 — Owner Command Center & Dashboard Micro-Interactions |  |
 | [054-spec-kit-opencode-workflow](054-spec-kit-opencode-workflow/spec.md) | Feature: Spec Kit and OpenCode development workflow |  |
+| [055-lean-site-repositioning](055-lean-site-repositioning/spec.md) | Feature: Lean site and product-led repositioning | Review |
