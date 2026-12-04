@@ -9,6 +9,10 @@ export type Product = {
   status: "available" | "in-development";
   summary: string;
   links: ProductLink[];
+  // Shown in the larger "newest" block at the top of the products section.
+  featured?: boolean;
+  // Link text for the contact fallback when a product has no demo or booking link yet.
+  contactCta?: string;
 };
 
 export const products: Product[] = [
@@ -41,6 +45,20 @@ export const products: Product[] = [
     summary:
       "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
     links: [],
+    featured: true,
+    contactCta: "Tell us about your shop",
+  },
+  {
+    id: "yard-pass",
+    name: "Yard Pass",
+    // PLACEHOLDER copy: Brandon to confirm the audience and summary before merge.
+    audience: "For yards and loading docks",
+    status: "in-development",
+    summary:
+      "The third app in the series, built on the same engine as Rework Flow and TicketWrap. Details are coming soon. If your yard or dock has a step that still runs on paper, tell us.",
+    links: [],
+    featured: true,
+    contactCta: "Ask about Yard Pass",
   },
 ];
 

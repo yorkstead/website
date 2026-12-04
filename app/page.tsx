@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { brand, brandMailto, brandPhoneHref } from "@/lib/brand";
-import { products, steps } from "@/lib/products";
+import { type Product, products, steps } from "@/lib/products";
 
 const organizationStructuredData = {
   "@context": "https://schema.org",
@@ -17,6 +17,53 @@ const organizationStructuredData = {
   founder: { "@type": "Person", name: brand.founder },
   areaServed: "US",
 };
+
+const featuredProducts = products.filter((product) => product.featured);
+const otherProducts = products.filter((product) => !product.featured);
+
+function ProductCard({ product, featured = false }: { product: Product; featured?: boolean }) {
+  return (
+    <article
+      className={
+        featured
+          ? "flex flex-col rounded-xl border border-primary/40 bg-card p-7 shadow-sm sm:p-8"
+          : "flex flex-col rounded-xl border border-border bg-card/60 p-6"
+      }
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h3 className={featured ? "text-2xl font-semibold tracking-tight" : "text-xl font-semibold tracking-tight"}>{product.name}</h3>
+        {product.status === "in-development" ? (
+          <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">In development</span>
+        ) : null}
+      </div>
+      <p className="mt-1 text-xs font-medium text-primary">{product.audience}</p>
+      <p className={featured ? "mt-4 flex-1 text-base leading-7 text-muted-foreground" : "mt-4 flex-1 text-sm leading-6 text-muted-foreground"}>{product.summary}</p>
+      {product.links.length ? (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {product.links.map((link, index) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className={
+                index === 0
+                  ? "inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+                  : "inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium transition hover:border-primary/40"
+              }
+            >
+              {link.label} <MoveUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <a href="#contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+          {product.contactCta ?? "Get in touch"} <ArrowRight className="size-3.5" aria-hidden="true" />
+        </a>
+      )}
+    </article>
+  );
+}
 
 const eyebrow = "font-mono text-[10px] uppercase tracking-[0.24em] text-primary";
 
@@ -67,41 +114,14 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className={eyebrow}>Products</div>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">One industry at a time.</h2>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {products.map((product) => (
-              <article key={product.id} className="flex flex-col rounded-xl border border-border bg-card/60 p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-xl font-semibold tracking-tight">{product.name}</h3>
-                  {product.status === "in-development" ? (
-                    <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">In development</span>
-                  ) : null}
-                </div>
-                <p className="mt-1 text-xs font-medium text-primary">{product.audience}</p>
-                <p className="mt-4 flex-1 text-sm leading-6 text-muted-foreground">{product.summary}</p>
-                {product.links.length ? (
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {product.links.map((link, index) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={
-                          index === 0
-                            ? "inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
-                            : "inline-flex h-10 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium transition hover:border-primary/40"
-                        }
-                      >
-                        {link.label} <MoveUpRight className="size-3.5" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <a href="#contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-                    Tell us about your shop <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </a>
-                )}
-              </article>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} featured />
+            ))}
+          </div>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {otherProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>

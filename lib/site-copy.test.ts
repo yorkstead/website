@@ -8,8 +8,9 @@ const publicSources = ["app/page.tsx", "app/card/page.tsx", "app/privacy/page.ts
 
 describe("public site copy (spec 055)", () => {
   test("leads with the licensed-product direction", () => {
-    expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Rework Flow"]);
+    expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Rework Flow", "Yard Pass"]);
     expect(products.find((product) => product.id === "rework-flow")?.status).toBe("in-development");
+    expect(products.filter((product) => product.featured).map((product) => product.name)).toEqual(["Rework Flow", "Yard Pass"]);
     expect(brand.positioning).toContain("license");
   });
 
