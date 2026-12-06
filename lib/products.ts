@@ -33,7 +33,7 @@ export const products: Product[] = [
     summary:
       "Techs add extra work on site. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
     links: [
-      { label: "Try the demo", href: "https://field-closeout.vercel.app" },
+      { label: "Try the demo", href: "https://ticketwrap.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/ticketwrap-demo" },
     ],
   },
@@ -56,7 +56,7 @@ export const products: Product[] = [
     status: "in-development",
     summary:
       "The third app in the series, built on the same engine as Rework Flow and TicketWrap. Details are coming soon. If your yard or dock has a step that still runs on paper, tell us.",
-    links: [],
+    links: [{ label: "Try the demo", href: "https://yard-pass.yorkstead.com" }],
     featured: true,
     contactCta: "Ask about Yard Pass",
   },
