@@ -65,3 +65,4 @@ Created 2026-11-25 (spec 054). Navigation aid only, not authorization to impleme
 | [053-micro-interactions-dashboard](053-micro-interactions-dashboard/spec.md) | Slice 4 — Owner Command Center & Dashboard Micro-Interactions |  |
 | [054-spec-kit-opencode-workflow](054-spec-kit-opencode-workflow/spec.md) | Feature: Spec Kit and OpenCode development workflow |  |
 | [055-lean-site-repositioning](055-lean-site-repositioning/spec.md) | Feature: Lean site and product-led repositioning | Review |
+| [056-try-demo-buttons](056-try-demo-buttons/spec.md) | Feature: Try the demo buttons for TicketWrap and Yard Pass | Review |

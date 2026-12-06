@@ -31,4 +31,10 @@ describe("public site copy (spec 055)", () => {
       }
     }
   });
+
+  test("links the hosted demos on their yorkstead.com subdomains (spec 056)", () => {
+    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Try the demo")?.href;
+    expect(demo("ticketwrap")).toBe("https://ticketwrap.yorkstead.com");
+    expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
+  });
 });
