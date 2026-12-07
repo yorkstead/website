@@ -84,7 +84,7 @@ export default function Home() {
           Software for the jobs <span className="text-primary">nobody built software for.</span>
         </h1>
         <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-          We find the step in a business that still runs on paper, texts and memory. Then we build the system for it and license it to every business in that industry with the same gap.
+          We build systems that fit around your existing workflow. We fill the gaps that cost you time and money.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <a href="#products" className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
