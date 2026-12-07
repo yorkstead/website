@@ -6,7 +6,7 @@ export type Product = {
   id: string;
   name: string;
   audience: string;
-  status: "available" | "in-development";
+  status: "available" | "in-development" | "coming-soon";
   summary: string;
   links: ProductLink[];
   // Shown in the larger "newest" block at the top of the products section.
@@ -20,14 +20,11 @@ export const products: Product[] = [
     id: "estate-closeout",
     name: "Estate Closeout",
     audience: "For estate sale companies",
-    status: "available",
+    status: "coming-soon",
     summary:
       "Close out a sale without the spreadsheet. Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
-    links: [
-      // TODO(Brandon): PLACEHOLDER demo URL, confirm the hosted demo exists before merge.
-      { label: "Try a demo", href: "https://estate-closeout.yorkstead.com" },
-      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" },
-    ],
+    // Demo and walkthrough links are hidden for now; the card shows "Coming soon".
+    links: [],
   },
   {
     id: "ticketwrap",

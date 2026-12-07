@@ -40,7 +40,10 @@ describe("public site copy (spec 055)", () => {
 
   test("every product card offers a demo link and a walkthrough link", () => {
     expect(products).toHaveLength(4);
-    for (const product of products) {
+    const estate = products.find((product) => product.id === "estate-closeout");
+    expect(estate?.status).toBe("coming-soon");
+    expect(estate?.links).toEqual([]);
+    for (const product of products.filter((item) => item.status !== "coming-soon")) {
       expect(product.links.map((link) => link.label)).toEqual(["Try a demo", "Book a walkthrough"]);
     }
   });
