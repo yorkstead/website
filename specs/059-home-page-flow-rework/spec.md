@@ -1,6 +1,6 @@
 # Feature: Home page flow rework
 
-**Spec:** `specs/058-home-page-flow-rework/` · **Status:** Review
+**Spec:** `specs/059-home-page-flow-rework/` · **Status:** Review
 **Owner gate:** Brandon asked for the whole home page to be reworked (2026-12-07): "not catchy or in your face enough. I'm missing a flow." Brandon merges.
 
 ## Problem and outcome

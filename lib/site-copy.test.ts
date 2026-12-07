@@ -36,7 +36,7 @@ describe("public site copy (spec 055)", () => {
     expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
   });
 
-  test("demo links only on the live demos; Rework Flow is coming soon with none (spec 058)", () => {
+  test("demo links only on the live demos; Rework Flow is coming soon with none (spec 059)", () => {
     expect(products).toHaveLength(4);
     const estate = products.find((product) => product.id === "estate-closeout");
     expect(estate?.links.map((link) => link.label)).toEqual(["Book a walkthrough"]);

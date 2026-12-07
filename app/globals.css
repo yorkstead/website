@@ -150,7 +150,7 @@ button, a { cursor: pointer; }
 .system-form-fallback span:nth-child(4) { width: 3px; height: 3px; left: -2px; bottom: -2px; }
 .system-form-fallback i { position: absolute; inset: 28%; border: 1px solid color-mix(in oklab, var(--primary) 24%, transparent); border-radius: 50%; }
 
-/* Home page motion (spec 058). CSS only; the reduced-motion block below neutralizes it. */
+/* Home page motion (spec 059). CSS only; the reduced-motion block below neutralizes it. */
 .marquee { animation: marquee 40s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .float-slow { animation: float-a 7s ease-in-out infinite; }
