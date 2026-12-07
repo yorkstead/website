@@ -1,3 +1,9 @@
+# Active work — "How it works" timeline (spec 057) — 2026-12-07
+
+- Branch `claude/project-thread-eat9wu` from `origin/main` after spec PR #153 merged. Spec: [`specs/057-how-it-works-timeline/`](../../specs/057-how-it-works-timeline/).
+- Owner approved option 3 (timeline) and said "build it" (2026-12-07). Change: `steps` in `lib/products.ts` (four neutral steps, lease-to-own wording in step 4) and the home section in `app/page.tsx` (heading, closing line, Try a demo to `#products`, Book a walkthrough to `#contact`).
+- Verification: `yorkstead:check` PASS, `db:migrate:check`, lint, typecheck and `bun test` (46 pass) green. `bun run build` compiles and generates 14/14 pages, then exits 1 on the Next.js security-version notice; same on `main`. Not merged or deployed.
+
 # Active work — Lean site and product-led repositioning (spec 055) — 2026-12-02
 
 - Branch `claude/project-thread-qtb9iv` from verified `origin/main` (`322d703fbf6479df28a751a72f13c73afa89fa43`). Spec: [`specs/055-lean-site-repositioning/`](../../specs/055-lean-site-repositioning/).

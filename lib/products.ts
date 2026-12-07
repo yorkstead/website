@@ -71,15 +71,19 @@ export const products: Product[] = [
 
 export const steps = [
   {
-    title: "Find the gap",
-    body: "Work an industry still does by hand because no software covers it.",
+    title: "Try the demo",
+    body: "Click through a working version yourself, with sample data. No call needed.",
   },
   {
-    title: "Build the system",
-    body: "One engine, set up for that industry's terms, steps and paperwork.",
+    title: "Book a walkthrough",
+    body: "A short call. I show it using your terms and your steps, and you tell me what's off.",
   },
   {
-    title: "License it",
-    body: "Each business gets its own version with its name and rules, and its data stays its own.",
+    title: "Set up your copy",
+    body: "Your name and your rules. Your data stays yours.",
+  },
+  {
+    title: "Make it yours",
+    body: "Buy it outright, or lease it to own over 12 months, with every payment going toward the balance.",
   },
 ] as const;

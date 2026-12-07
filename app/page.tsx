@@ -99,15 +99,27 @@ export default function Home() {
       <section id="how" className="relative border-y border-border bg-card/40 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className={eyebrow}>How it works</div>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">What happens when you reach out.</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="rounded-xl border border-border bg-background/80 p-6">
                 <span className="font-mono text-[10px] text-primary">0{index + 1}</span>
-                <h2 className="mt-2 text-xl font-semibold tracking-tight">{step.title}</h2>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight">{step.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.body}</p>
               </li>
             ))}
           </ol>
+          <p className="mt-8 max-w-3xl text-base leading-7 text-muted-foreground">
+            25+ years in software, fine dining and production. I build these for the gaps I kept running into.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#products" className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">
+              Try a demo <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a href="#contact" className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-medium transition hover:border-primary/40">
+              Book a walkthrough
+            </a>
+          </div>
         </div>
       </section>
 
