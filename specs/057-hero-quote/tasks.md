@@ -1,0 +1,3 @@
+- [x] Replace hero paragraph text
+- [x] Check phone and desktop views
+- [ ] Brandon review and merge
