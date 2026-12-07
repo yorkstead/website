@@ -33,8 +33,18 @@ describe("public site copy (spec 055)", () => {
   });
 
   test("links the hosted demos on their yorkstead.com subdomains (spec 056)", () => {
-    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Try the demo")?.href;
+    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Try a demo")?.href;
     expect(demo("ticketwrap")).toBe("https://ticketwrap.yorkstead.com");
     expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
+  });
+
+  test("every product card offers a demo link and a walkthrough link", () => {
+    expect(products).toHaveLength(4);
+    const estate = products.find((product) => product.id === "estate-closeout");
+    expect(estate?.status).toBe("coming-soon");
+    expect(estate?.links).toEqual([]);
+    for (const product of products.filter((item) => item.status !== "coming-soon")) {
+      expect(product.links.map((link) => link.label)).toEqual(["Try a demo", "Book a walkthrough"]);
+    }
   });
 });

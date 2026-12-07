@@ -34,6 +34,8 @@ function ProductCard({ product, featured = false }: { product: Product; featured
         <h3 className={featured ? "text-2xl font-semibold tracking-tight" : "text-xl font-semibold tracking-tight"}>{product.name}</h3>
         {product.status === "in-development" ? (
           <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">In development</span>
+        ) : product.status === "coming-soon" ? (
+          <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Coming soon</span>
         ) : null}
       </div>
       <p className="mt-1 text-xs font-medium text-primary">{product.audience}</p>
@@ -42,10 +44,9 @@ function ProductCard({ product, featured = false }: { product: Product; featured
         <div className="mt-6 flex flex-wrap gap-2">
           {product.links.map((link, index) => (
             <a
-              key={link.href}
+              key={link.label}
               href={link.href}
-              target="_blank"
-              rel="noreferrer"
+              {...(link.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
               className={
                 index === 0
                   ? "inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
@@ -56,7 +57,7 @@ function ProductCard({ product, featured = false }: { product: Product; featured
             </a>
           ))}
         </div>
-      ) : (
+      ) : product.status === "coming-soon" ? null : (
         <a href="#contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
           {product.contactCta ?? "Get in touch"} <ArrowRight className="size-3.5" aria-hidden="true" />
         </a>

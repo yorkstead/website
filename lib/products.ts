@@ -6,7 +6,7 @@ export type Product = {
   id: string;
   name: string;
   audience: string;
-  status: "available" | "in-development";
+  status: "available" | "in-development" | "coming-soon";
   summary: string;
   links: ProductLink[];
   // Shown in the larger "newest" block at the top of the products section.
@@ -20,10 +20,11 @@ export const products: Product[] = [
     id: "estate-closeout",
     name: "Estate Closeout",
     audience: "For estate sale companies",
-    status: "available",
+    status: "coming-soon",
     summary:
       "Close out a sale without the spreadsheet. Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
-    links: [{ label: "Book a demo", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" }],
+    // Demo and walkthrough links are hidden for now; the card shows "Coming soon".
+    links: [],
   },
   {
     id: "ticketwrap",
@@ -33,7 +34,7 @@ export const products: Product[] = [
     summary:
       "Techs add extra work on site. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
     links: [
-      { label: "Try the demo", href: "https://ticketwrap.yorkstead.com" },
+      { label: "Try a demo", href: "https://ticketwrap.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/ticketwrap-demo" },
     ],
   },
@@ -44,7 +45,11 @@ export const products: Product[] = [
     status: "in-development",
     summary:
       "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
-    links: [],
+    links: [
+      // TODO(Brandon): PLACEHOLDER demo URL. No hosted Rework Flow demo is confirmed yet.
+      { label: "Try a demo", href: "https://rework-flow.yorkstead.com" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
+    ],
     featured: true,
     contactCta: "Tell us about your shop",
   },
@@ -56,7 +61,10 @@ export const products: Product[] = [
     status: "in-development",
     summary:
       "The third app in the series, built on the same engine as Rework Flow and TicketWrap. Details are coming soon. If your yard or dock has a step that still runs on paper, tell us.",
-    links: [{ label: "Try the demo", href: "https://yard-pass.yorkstead.com" }],
+    links: [
+      { label: "Try a demo", href: "https://yard-pass.yorkstead.com" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" },
+    ],
     featured: true,
     contactCta: "Ask about Yard Pass",
   },
