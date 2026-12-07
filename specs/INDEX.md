@@ -67,4 +67,5 @@ Created 2026-11-25 (spec 054). Navigation aid only, not authorization to impleme
 | [055-lean-site-repositioning](055-lean-site-repositioning/spec.md) | Feature: Lean site and product-led repositioning | Review |
 | [056-try-demo-buttons](056-try-demo-buttons/spec.md) | Feature: Try the demo buttons for TicketWrap and Yard Pass | Review |
 | [057-how-it-works-timeline](057-how-it-works-timeline/spec.md) | Feature: "How it works" becomes a customer timeline | Review |
+| [058-license-wording-fix](058-license-wording-fix/spec.md) | Feature: Replace "lease to own over 12 months" wording | Review |
 | [059-home-page-flow-rework](059-home-page-flow-rework/spec.md) | Feature: Home page flow rework | Review |

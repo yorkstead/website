@@ -91,7 +91,7 @@ export const steps = [
 ] as const;
 
 export const deal = [
-  { title: "Pay once", body: "One license for the system. No per-seat fees." },
+  { title: "Pay once", body: "One license for the system, yours to keep. Pay in full, or spread it over six months." },
   { title: "You own it", body: "Your copy, set up with your name and your rules. Your data stays yours." },
-  { title: "Hosting included", body: "The first 12 months of hosting are on us." },
+  { title: "Hosting included to start", body: "Hosting is included to start, then a small flat fee." },
 ] as const;

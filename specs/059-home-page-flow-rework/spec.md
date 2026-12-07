@@ -12,7 +12,7 @@ The one-page site lists what Yorkstead does but has no story. A visitor should h
 3. **Pain.** Three short lines in the buyer's words, on a dark band for contrast.
 4. **Products.** Estate Closeout, TicketWrap and Yard Pass, each leading with the problem it solves. Rework Flow is a small "Coming soon" card with no demo link.
 5. **How it works.** Three steps: Try the demo, Book a walkthrough, Make it yours.
-6. **The deal.** Pay once, you own it, hosting included for the first 12 months, founding-partner spots open. No dollar amounts (spec 055), no lease or payment-plan wording.
+6. **The deal.** Pay once, you own it, hosting included to start then a small flat fee, optional six-month payment, founding-partner spots open. Wording follows spec 058-license-wording-fix. No dollar amounts (spec 055), no lease wording.
 7. **One call to action.** Book a walkthrough, phone 720-460-9281, sales@yorkstead.com, and the existing contact form (emails Brandon, no database).
 
 ## Rules
