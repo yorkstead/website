@@ -20,11 +20,11 @@ export const products: Product[] = [
     id: "estate-closeout",
     name: "Estate Closeout",
     audience: "For estate sale companies",
-    status: "coming-soon",
+    status: "available",
     summary:
       "Close out a sale without the spreadsheet. Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
-    // Demo and walkthrough links are hidden for now; the card shows "Coming soon".
-    links: [],
+    // Walkthrough only: Estate Closeout has no hosted demo.
+    links: [{ label: "Book a walkthrough", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" }],
   },
   {
     id: "ticketwrap",
@@ -46,8 +46,7 @@ export const products: Product[] = [
     summary:
       "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
     links: [
-      // TODO(Brandon): PLACEHOLDER demo URL. No hosted Rework Flow demo is confirmed yet.
-      { label: "Try a demo", href: "https://rework-flow.yorkstead.com" },
+      { label: "Try a demo", href: "https://rework.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
     ],
     featured: true,
