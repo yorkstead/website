@@ -13,7 +13,7 @@ Heading: What happens when you reach out.
 1. **Try the demo.** Click through a working version yourself, with sample data. No call needed.
 2. **Book a walkthrough.** A short call. I show it using your terms and your steps, and you tell me what's off.
 3. **Set up your copy.** Your name and your rules. Your data stays yours.
-4. **Make it yours.** Buy it outright, or lease it to own over 12 months, with every payment going toward the balance.
+4. **Make it yours.** Buy it once and it's yours to keep. Founding partners get a founding price. Pay in full, or spread it over six months. Hosting is included to start, then a small flat fee.
 
 Line under the steps: 25+ years in software, fine dining and production. I build these for the gaps I kept running into.
 

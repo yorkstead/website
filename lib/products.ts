@@ -84,6 +84,6 @@ export const steps = [
   },
   {
     title: "Make it yours",
-    body: "Buy it outright, or lease it to own over 12 months, with every payment going toward the balance.",
+    body: "Buy it once and it's yours to keep. Founding partners get a founding price. Pay in full, or spread it over six months. Hosting is included to start, then a small flat fee.",
   },
 ] as const;
