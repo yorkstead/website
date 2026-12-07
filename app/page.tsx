@@ -132,7 +132,7 @@ export default function Home() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className={eyebrow}>About</div>
           <p className="mt-4 text-xl leading-8 sm:text-2xl sm:leading-9">
-            Yorkstead is Brandon York. About 15 years in restaurants, then production manager at a manufacturer. Now I build software for the work that falls between the tools you already have.
+            Hey, I&apos;m Brandon. I&apos;ve got 25-plus years across software, fine dining, and production. Now I build tools for the gaps I always dealt with, and the ones you do.
           </p>
         </div>
       </section>
