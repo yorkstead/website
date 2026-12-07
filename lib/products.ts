@@ -46,10 +46,9 @@ export const products: Product[] = [
     summary:
       "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
     links: [
-      // TODO(Brandon): PLACEHOLDER demo URL and booking link. No Rework Flow demo or Cal.com page exists yet;
-      // the walkthrough falls back to the on-page contact form until one does.
+      // TODO(Brandon): PLACEHOLDER demo URL. No hosted Rework Flow demo is confirmed yet.
       { label: "Try a demo", href: "https://rework-flow.yorkstead.com" },
-      { label: "Book a walkthrough", href: "#contact" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
     ],
     featured: true,
     contactCta: "Tell us about your shop",
@@ -64,8 +63,7 @@ export const products: Product[] = [
       "The third app in the series, built on the same engine as Rework Flow and TicketWrap. Details are coming soon. If your yard or dock has a step that still runs on paper, tell us.",
     links: [
       { label: "Try a demo", href: "https://yard-pass.yorkstead.com" },
-      // TODO(Brandon): PLACEHOLDER. No Yard Pass Cal.com page yet; falls back to the on-page contact form.
-      { label: "Book a walkthrough", href: "#contact" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" },
     ],
     featured: true,
     contactCta: "Ask about Yard Pass",
