@@ -1,3 +1,8 @@
+# Active work — Home page flow rework (spec 059) — 2026-12-07
+
+- Branch `claude/project-thread-4kd1j9` from `origin/main` (`d2e716e`). Spec: [`specs/059-home-page-flow-rework/`](../../specs/059-home-page-flow-rework/). Brandon asked for the whole home page reworked and picked the hero headline "Estate sales. Trade jobs. Salvage yards. Real software, finally."
+- Change: `app/page.tsx`, `lib/products.ts`, `lib/site-copy.test.ts`, motion CSS in `app/globals.css`. Rework Flow becomes a coming-soon card with no demo link. Supersedes the hero-only change in PR #154. Not merged or deployed.
+
 # Active work — "How it works" timeline (spec 057) — 2026-12-07
 
 - Branch `claude/project-thread-eat9wu` from `origin/main` after spec PR #153 merged. Spec: [`specs/057-how-it-works-timeline/`](../../specs/057-how-it-works-timeline/).

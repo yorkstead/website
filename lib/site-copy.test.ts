@@ -8,9 +8,7 @@ const publicSources = ["app/page.tsx", "app/card/page.tsx", "app/privacy/page.ts
 
 describe("public site copy (spec 055)", () => {
   test("leads with the licensed-product direction", () => {
-    expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Rework Flow", "Yard Pass"]);
-    expect(products.find((product) => product.id === "rework-flow")?.status).toBe("in-development");
-    expect(products.filter((product) => product.featured).map((product) => product.name)).toEqual(["Rework Flow", "Yard Pass"]);
+    expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Yard Pass", "Rework Flow"]);
     expect(brand.positioning).toContain("license");
   });
 
@@ -33,17 +31,20 @@ describe("public site copy (spec 055)", () => {
   });
 
   test("links the hosted demos on their yorkstead.com subdomains (spec 056)", () => {
-    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Try a demo")?.href;
+    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "See a live demo")?.href;
     expect(demo("ticketwrap")).toBe("https://ticketwrap.yorkstead.com");
     expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
   });
 
-  test("every product card offers a demo link and a walkthrough link", () => {
+  test("demo links only on the live demos; Rework Flow is coming soon with none (spec 059)", () => {
     expect(products).toHaveLength(4);
     const estate = products.find((product) => product.id === "estate-closeout");
     expect(estate?.links.map((link) => link.label)).toEqual(["Book a walkthrough"]);
-    for (const product of products.filter((item) => item.id !== "estate-closeout")) {
-      expect(product.links.map((link) => link.label)).toEqual(["Try a demo", "Book a walkthrough"]);
+    for (const id of ["ticketwrap", "yard-pass"]) {
+      expect(products.find((product) => product.id === id)?.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
     }
+    const rework = products.find((product) => product.id === "rework-flow");
+    expect(rework?.status).toBe("coming-soon");
+    expect(rework?.links).toEqual([]);
   });
 });
