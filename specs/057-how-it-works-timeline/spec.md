@@ -1,6 +1,6 @@
 # Feature: "How it works" becomes a customer timeline
 
-**Spec:** `specs/057-how-it-works-timeline/` · **Status:** Draft, awaiting Brandon's review
+**Spec:** `specs/057-how-it-works-timeline/` · **Status:** Review
 **Owner gate:** Brandon picked option 3 (timeline) on 2026-12-07 and approves the copy before any code.
 
 ## Problem and outcome
