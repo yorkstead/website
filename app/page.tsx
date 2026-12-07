@@ -42,10 +42,9 @@ function ProductCard({ product, featured = false }: { product: Product; featured
         <div className="mt-6 flex flex-wrap gap-2">
           {product.links.map((link, index) => (
             <a
-              key={link.href}
+              key={link.label}
               href={link.href}
-              target="_blank"
-              rel="noreferrer"
+              {...(link.href.startsWith("#") ? {} : { target: "_blank", rel: "noreferrer" })}
               className={
                 index === 0
                   ? "inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
