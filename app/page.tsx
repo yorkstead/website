@@ -84,7 +84,7 @@ export default function Home() {
           Software for the jobs <span className="text-primary">nobody built software for.</span>
         </h1>
         <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-          Software built around your workflow, not the other way around. Faster, more accurate, higher quality, and yours for a one-time price. No lifelong subscription.
+          Software built around your workflow, not the other way around. Faster, more accurate, higher quality, and yours to keep: buy it outright, or lease to own over 12 months with every payment going toward the balance.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <a href="#products" className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow transition hover:bg-primary/90">

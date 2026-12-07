@@ -7,7 +7,7 @@
 The home-page hero paragraph should state the value and the one-time-price model.
 
 ## Scope
-- Replace the hero paragraph in `app/page.tsx` with: "Software built around your workflow, not the other way around. Faster, more accurate, higher quality, and yours for a one-time price. No lifelong subscription."
+- Replace the hero paragraph in `app/page.tsx` with: "Software built around your workflow, not the other way around. Faster, more accurate, higher quality, and yours to keep: buy it outright, or lease to own over 12 months with every payment going toward the balance."
 - Layout and styling unchanged. Nothing else on the site changes.
 
 ## Acceptance
