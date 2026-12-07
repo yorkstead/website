@@ -7,10 +7,10 @@ export type Product = {
   name: string;
   audience: string;
   status: "available" | "in-development" | "coming-soon";
+  // The pain, in the buyer's words. Leads the card.
+  problem: string;
   summary: string;
   links: ProductLink[];
-  // Shown in the larger "newest" block at the top of the products section.
-  featured?: boolean;
   // Link text for the contact fallback when a product has no demo or booking link yet.
   contactCta?: string;
 };
@@ -21,8 +21,9 @@ export const products: Product[] = [
     name: "Estate Closeout",
     audience: "For estate sale companies",
     status: "available",
+    problem: "Closing out a sale shouldn't take a weekend of spreadsheets.",
     summary:
-      "Close out a sale without the spreadsheet. Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
+      "Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
     // Walkthrough only: Estate Closeout has no hosted demo.
     links: [{ label: "Book a walkthrough", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" }],
   },
@@ -31,26 +32,13 @@ export const products: Product[] = [
     name: "TicketWrap",
     audience: "For HVAC, plumbing, electrical and fencing contractors",
     status: "available",
+    problem: "Extra work gets done on site, then never makes the invoice.",
     summary:
-      "Techs add extra work on site. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
+      "Techs add the extra work. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
     links: [
-      { label: "Try a demo", href: "https://ticketwrap.yorkstead.com" },
+      { label: "See a live demo", href: "https://ticketwrap.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/ticketwrap-demo" },
     ],
-  },
-  {
-    id: "rework-flow",
-    name: "Rework Flow",
-    audience: "For unplanned work in a shop or warehouse",
-    status: "in-development",
-    summary:
-      "Check the job in with before photos, log what was used, get after photos and a signature, and send the office proof of the work. Built first for freight. If your shop does work like this that's hard to bill, tell us.",
-    links: [
-      { label: "Try a demo", href: "https://rework.yorkstead.com" },
-      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
-    ],
-    featured: true,
-    contactCta: "Tell us about your shop",
   },
   {
     id: "yard-pass",
@@ -58,16 +46,34 @@ export const products: Product[] = [
     // PLACEHOLDER copy: Brandon to confirm the audience and summary before merge.
     audience: "For yards and loading docks",
     status: "in-development",
+    problem: "Who came in, who left, and what they took is still on a clipboard.",
     summary:
-      "The third app in the series, built on the same engine as Rework Flow and TicketWrap. Details are coming soon. If your yard or dock has a step that still runs on paper, tell us.",
+      "Built on the same engine as TicketWrap. Details are still taking shape. If your yard or dock has a step that still runs on paper, tell us.",
     links: [
-      { label: "Try a demo", href: "https://yard-pass.yorkstead.com" },
+      { label: "See a live demo", href: "https://yard-pass.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" },
     ],
-    featured: true,
     contactCta: "Ask about Yard Pass",
   },
+  {
+    id: "rework-flow",
+    name: "Rework Flow",
+    audience: "For unplanned work in a shop or warehouse",
+    status: "coming-soon",
+    problem: "Unplanned work is hard to prove, so it's hard to bill.",
+    summary: "Before and after photos, what was used, and a signature, so the office has proof of the work. Built first for freight.",
+    links: [],
+    contactCta: "Tell us about your shop",
+  },
 ];
+
+export const pain = [
+  "“I'll add it to the sheet later.”",
+  "“Did the customer ever sign off on that?”",
+  "“Where did we write that down?”",
+] as const;
+
+export const ticker = ["Paper tickets", "Group texts", "Sticky notes", "Spreadsheets", "Somebody's memory", "Photos on a phone"] as const;
 
 export const steps = [
   {
@@ -79,11 +85,13 @@ export const steps = [
     body: "A short call. I show it using your terms and your steps, and you tell me what's off.",
   },
   {
-    title: "Set up your copy",
-    body: "Your name and your rules. Your data stays yours.",
-  },
-  {
     title: "Make it yours",
-    body: "Buy it once and it's yours to keep. Founding partners get a founding price. Pay in full, or spread it over six months. Hosting is included to start, then a small flat fee.",
+    body: "Your name, your rules, your data. Set up as your own copy.",
   },
+] as const;
+
+export const deal = [
+  { title: "Pay once", body: "One license for the system. No per-seat fees." },
+  { title: "You own it", body: "Your copy, set up with your name and your rules. Your data stays yours." },
+  { title: "Hosting included", body: "The first 12 months of hosting are on us." },
 ] as const;

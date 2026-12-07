@@ -2,7 +2,7 @@
 
 Created 2026-11-25 (spec 054). Navigation aid only, not authorization to implement, merge, or deploy. Status is copied from each spec's own status line and may be stale; verify against merged PRs and `docs/handoffs/CURRENT.md`.
 
-**Next free number:** 056. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
+**Next free number:** 059. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
 
 **Reused numbers** (kept as-is; always cite the full folder name): 021, 036.
 
@@ -68,3 +68,4 @@ Created 2026-11-25 (spec 054). Navigation aid only, not authorization to impleme
 | [056-try-demo-buttons](056-try-demo-buttons/spec.md) | Feature: Try the demo buttons for TicketWrap and Yard Pass | Review |
 | [057-how-it-works-timeline](057-how-it-works-timeline/spec.md) | Feature: "How it works" becomes a customer timeline | Review |
 | [058-license-wording-fix](058-license-wording-fix/spec.md) | Feature: Replace "lease to own over 12 months" wording | Review |
+| [058-home-page-flow-rework](058-home-page-flow-rework/spec.md) | Feature: Home page flow rework | Review |

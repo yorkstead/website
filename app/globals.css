@@ -150,6 +150,23 @@ button, a { cursor: pointer; }
 .system-form-fallback span:nth-child(4) { width: 3px; height: 3px; left: -2px; bottom: -2px; }
 .system-form-fallback i { position: absolute; inset: 28%; border: 1px solid color-mix(in oklab, var(--primary) 24%, transparent); border-radius: 50%; }
 
+/* Home page motion (spec 058). CSS only; the reduced-motion block below neutralizes it. */
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.float-slow { animation: float-a 7s ease-in-out infinite; }
+.float-slow-b { animation: float-b 8s ease-in-out infinite; }
+@keyframes float-a { 50% { transform: translateY(-8px) rotate(-6deg); } }
+@keyframes float-b { 50% { transform: translateY(8px) rotate(3deg); } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal-rise linear both; animation-timeline: view(); animation-range: entry 5% entry 40%; }
+  @keyframes reveal-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .float-slow, .float-slow-b { animation: none !important; }
+  .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 @media (max-width: 700px) {
   .system-form { --system-form-x: 78vw; --system-form-y: 28vh; --system-form-opacity: 0.46; width: 13rem; }
 }
