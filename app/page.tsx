@@ -34,13 +34,22 @@ const primaryButton =
   "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary/90";
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
+  const badgeLabel =
+    product.status === "available"
+      ? "Live demo available"
+      : product.status === "coming-soon"
+        ? "Coming soon"
+        : "In development";
+  const badgeStyle =
+    product.status === "available"
+      ? "shrink-0 rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-primary"
+      : "shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground";
+
   return (
     <article className="reveal group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">0{index + 1} · {product.audience}</span>
-        {product.status === "in-development" ? (
-          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">In development</span>
-        ) : null}
+        <span className={badgeStyle}>{badgeLabel}</span>
       </div>
       <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{product.problem}</h3>
       <p className="mt-4 flex-1 text-base leading-7 text-muted-foreground">

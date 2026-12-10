@@ -1,3 +1,11 @@
+# Active work — All 4 live demos available & `rework.yorkstead.com` URL (spec 060 follow-up) — 2026-12-10
+
+- Branch: `fix/all-live-demos-rework-url` from verified `origin/main` (`1fbce8d850520591e17855610ffb195f6eb23afb`, after PR #158 and PR #159 merged).
+- Changes:
+  - `lib/products.ts` & `app/page.tsx`: Set `status: "available"` on all 4 products (`Estate Closeout`, `TicketWrap`, `Yard Pass`, `Rework Flow`) badged **`Live demo available`**, and updated Rework Flow's live demo URL from `https://rework-flow.yorkstead.com` to **`https://rework.yorkstead.com`**.
+  - `lib/site-copy.test.ts` & `specs/060-demo-funnel-and-ownership/spec.md`: Updated assertions and spec table to match `Live demo available` and `https://rework.yorkstead.com`.
+- Verification: `bun run verify` (`yorkstead:check` PASS 62 spec dirs, `db:migrate:check` PASS 24 migrations, `lint` PASS, `typecheck` PASS, `bun test` 47 pass / 2 skipped / 0 fail, `bun run build` **PASS exit 0** on Next.js `16.5.1` generating `14/14` static pages) and `git diff --check` PASS.
+
 # Active work — Zero-friction demo funnel & true ownership options (spec 060) — 2026-12-10
 
 - Branch: `feat/060-demo-funnel-ownership` from verified `origin/main` (`c94e3218d1a35ac8c44358438ab55ed9fa554b46`). Spec: [`specs/060-demo-funnel-and-ownership/`](../../specs/060-demo-funnel-and-ownership/).
