@@ -1,3 +1,14 @@
+# Active work — Zero-friction demo funnel & true ownership options (spec 060) — 2026-12-10
+
+- Branch: `feat/060-demo-funnel-ownership` from verified `origin/main` (`c94e3218d1a35ac8c44358438ab55ed9fa554b46`). Spec: [`specs/060-demo-funnel-and-ownership/`](../../specs/060-demo-funnel-and-ownership/).
+- Changes:
+  - `lib/products.ts` & `app/page.tsx`: Hero H1 updated (`"Estate sales. Trade jobs. Rental yards. Cross-docks. Real software, finally."`); all 4 products (`Estate Closeout`, `TicketWrap`, `Yard Pass`, `Rework Flow`) badged `In development` in a 2×2 grid with live `*.yorkstead.com` demo URLs, `cal.com` walkthrough URLs, and `"No login, no sales call—try it with sample data and hit Reset anytime."`; Yard Pass updated to rental equipment check-ins; Rework Flow updated to cross-docking; Custom Industry Build Callout added below the grid; "How it works" Step 2 updated with the Custom Walkthrough Promise (company name, phone number, shop terminology); "The deal" updated with Managed Cloud Hosting vs. Self-Hosted / Own Your Server and the 3-point Zero Lock-In Guarantee (zero dollar amounts, no lease/rent wording).
+  - `components/site-header.tsx`: Navigation updated to `Products`, `How it works`, `The deal`, `Contact` (removing the broken `/#about` anchor).
+  - `lib/contact.ts` & `components/contact-form.tsx`: Added optional `product` selector (`Which system are you looking at?`) included in Resend notification emails when selected; `/nonprofit` compatibility preserved.
+  - `lib/site-copy.test.ts` & `lib/contact.test.ts`: Updated and added unit tests for all new copy, URLs, guardrails, and optional `product` handling.
+- Verification: `bun run yorkstead:check` PASS (62 spec directories); `bun run db:migrate:check` PASS (24 migrations); `bun run typecheck` PASS; `bun run lint` PASS; `bun test` 47 pass / 2 skipped (DB-gated migration protocol tests) / 0 fail; `git diff --check` clean. `bun run build` compiled and generated 14/14 static pages, then exited 1 on the pre-existing Next.js `SecurityFatalError` security-version notice (`next@16.4.2`).
+- Status: Committed locally on `feat/060-demo-funnel-ownership`; **not pushed or opened as a PR** pending owner decision on the Next.js security upgrade notice and responsive visual review (`390px`/`1280px`). No merge or deployment authorized.
+
 # Active work — Home page flow rework (spec 059) — 2026-12-07
 
 - Branch `claude/project-thread-4kd1j9` from `origin/main` (`d2e716e`). Spec: [`specs/059-home-page-flow-rework/`](../../specs/059-home-page-flow-rework/). Brandon asked for the whole home page reworked and picked the hero headline "Estate sales. Trade jobs. Salvage yards. Real software, finally."

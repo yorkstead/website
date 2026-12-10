@@ -40,11 +40,32 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="company">
-          Company <span className="text-muted-foreground">(optional)</span>
-        </Label>
-        <Input id="company" name="company" autoComplete="organization" placeholder="Company name" />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="company">
+            Company <span className="text-muted-foreground">(optional)</span>
+          </Label>
+          <Input id="company" name="company" autoComplete="organization" placeholder="Company name" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="product">
+            Which system are you looking at? <span className="text-muted-foreground">(optional)</span>
+          </Label>
+          <select
+            id="product"
+            name="product"
+            defaultValue=""
+            className="flex h-11 w-full rounded-lg border border-border bg-background/70 px-3 py-2 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+          >
+            <option value="">Select a system</option>
+            <option value="Estate Closeout">Estate Closeout</option>
+            <option value="TicketWrap">TicketWrap</option>
+            <option value="Yard Pass">Yard Pass</option>
+            <option value="Rework Flow">Rework Flow</option>
+            <option value="Custom build (different industry)">Custom build (different industry)</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
       </div>
 
       <div className="space-y-2">

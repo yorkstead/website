@@ -15,23 +15,27 @@ export type Product = {
   contactCta?: string;
 };
 
+export const demoFunnelNote = "No login, no sales call—try it with sample data and hit Reset anytime.";
+
 export const products: Product[] = [
   {
     id: "estate-closeout",
     name: "Estate Closeout",
     audience: "For estate sale companies",
-    status: "available",
+    status: "in-development",
     problem: "Closing out a sale shouldn't take a weekend of spreadsheets.",
     summary:
       "Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
-    // Walkthrough only: Estate Closeout has no hosted demo.
-    links: [{ label: "Book a walkthrough", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" }],
+    links: [
+      { label: "See a live demo", href: "https://estate-closeout.yorkstead.com" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/estate-sale-closeout-tool" },
+    ],
   },
   {
     id: "ticketwrap",
     name: "TicketWrap",
     audience: "For HVAC, plumbing, electrical and fencing contractors",
-    status: "available",
+    status: "in-development",
     problem: "Extra work gets done on site, then never makes the invoice.",
     summary:
       "Techs add the extra work. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
@@ -43,29 +47,38 @@ export const products: Product[] = [
   {
     id: "yard-pass",
     name: "Yard Pass",
-    // PLACEHOLDER copy: Brandon to confirm the audience and summary before merge.
-    audience: "For yards and loading docks",
+    audience: "For equipment rental yards",
     status: "in-development",
-    problem: "Who came in, who left, and what they took is still on a clipboard.",
+    problem: "What went out, what came back, and what condition it was in is still on a clipboard.",
     summary:
-      "Built on the same engine as TicketWrap. Details are still taking shape. If your yard or dock has a step that still runs on paper, tell us.",
+      "Fast rental equipment check-ins at the counter or in the yard. Log condition photos, hours, and sign-off when gear leaves and returns so nothing gets lost or disputed.",
     links: [
       { label: "See a live demo", href: "https://yard-pass.yorkstead.com" },
       { label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" },
     ],
-    contactCta: "Ask about Yard Pass",
   },
   {
     id: "rework-flow",
     name: "Rework Flow",
-    audience: "For unplanned work in a shop or warehouse",
-    status: "coming-soon",
-    problem: "Unplanned work is hard to prove, so it's hard to bill.",
-    summary: "Before and after photos, what was used, and a signature, so the office has proof of the work. Built first for freight.",
-    links: [],
-    contactCta: "Tell us about your shop",
+    audience: "For cross-docking operations",
+    status: "in-development",
+    problem: "Unplanned cross-dock rework is hard to prove, so it's hard to bill.",
+    summary:
+      "Capture before-and-after photos, materials used, labor, and a driver sign-off right on the dock so the office has clear proof for every invoice.",
+    links: [
+      { label: "See a live demo", href: "https://rework-flow.yorkstead.com" },
+      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
+    ],
   },
 ];
+
+export const customBuildCallout = {
+  eyebrow: "Other industries",
+  title: "Don't see your industry here?",
+  body: "Have a paper step or messy spreadsheet in a different industry? Tell us how your shop runs—we build focused, single-purpose operational systems you own outright in weeks, not months.",
+  ctaLabel: "Tell us how your shop runs",
+  ctaHref: "#contact",
+} as const;
 
 export const pain = [
   "“I'll add it to the sheet later.”",
@@ -77,21 +90,45 @@ export const ticker = ["Paper tickets", "Group texts", "Sticky notes", "Spreadsh
 
 export const steps = [
   {
-    title: "Try the demo",
-    body: "Click through a working version yourself, with sample data. No call needed.",
+    title: "Try the live demo",
+    body: "No login, no sales call—try a working version with sample data and hit Reset anytime to see if it fits your shop.",
   },
   {
-    title: "Book a walkthrough",
-    body: "A short call. I show it using your terms and your steps, and you tell me what's off.",
+    title: "Book a custom walkthrough",
+    body: "Tell us how your shop runs and we spin up a copy branded with your company name, phone number, and shop terminology (like Work Orders vs. Tickets, or Change Orders vs. Add-ons) so you see your actual workflow in action.",
   },
   {
     title: "Make it yours",
-    body: "Your name, your rules, your data. Set up as your own copy.",
+    body: "Once you've seen it work for your business, we finish the setup and hand over your own copy—hosted by us or delivered to run on your own server.",
   },
 ] as const;
 
-export const deal = [
-  { title: "Pay once", body: "One license for the system, yours to keep. Pay in full, or spread it over six months." },
-  { title: "You own it", body: "Your copy, set up with your name and your rules. Your data stays yours." },
-  { title: "Hosting included to start", body: "Hosting is included to start, then a small flat fee." },
+export const dealIntro = "One license for the system, yours to keep. Pay in full, or spread it over six months.";
+
+export const hostingOptions = [
+  {
+    label: "Option 01",
+    title: "Managed Cloud Hosting",
+    body: "Hosting is included to start, then we host, monitor, and back up your copy for a small flat monthly fee—zero IT headaches.",
+  },
+  {
+    label: "Option 02",
+    title: "Self-Hosted / Own Your Server",
+    body: "Want it on your own server or local network—even a machine you run yourself? We deliver a turnkey package you run and control completely.",
+  },
+] as const;
+
+export const zeroLockIn = [
+  {
+    title: "Your brand & shop terms",
+    body: "Set up with your company name, phone number, and the everyday language your crew actually uses.",
+  },
+  {
+    title: "Full standard database ownership",
+    body: "Your records stay in a standard database you own and can export anytime—no proprietary traps.",
+  },
+  {
+    title: "Switch hosting anytime",
+    body: "Move between Managed Cloud Hosting and Self-Hosted whenever you want, with zero penalties.",
+  },
 ] as const;

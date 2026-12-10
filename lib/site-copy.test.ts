@@ -2,11 +2,12 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { brand } from "@/lib/brand";
 import { cardContact } from "@/lib/contact-card";
-import { products } from "@/lib/products";
+import { customBuildCallout, demoFunnelNote, hostingOptions, products, steps, zeroLockIn } from "@/lib/products";
 
 const publicSources = ["app/page.tsx", "app/card/page.tsx", "app/privacy/page.tsx", "lib/products.ts", "lib/brand.ts"].map((path) => readFileSync(path, "utf8"));
+const homeAndProducts = ["app/page.tsx", "lib/products.ts"].map((path) => readFileSync(path, "utf8"));
 
-describe("public site copy (spec 055)", () => {
+describe("public site copy (spec 055–060)", () => {
   test("leads with the licensed-product direction", () => {
     expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Yard Pass", "Rework Flow"]);
     expect(brand.positioning).toContain("license");
@@ -30,21 +31,42 @@ describe("public site copy (spec 055)", () => {
     }
   });
 
-  test("links the hosted demos on their yorkstead.com subdomains (spec 056)", () => {
+  test("wires all four live demos on their yorkstead.com subdomains and cal.com walkthroughs (spec 060)", () => {
+    expect(products).toHaveLength(4);
+    for (const product of products) {
+      expect(product.status).toBe("in-development");
+      expect(product.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
+    }
     const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "See a live demo")?.href;
+    const walkthrough = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Book a walkthrough")?.href;
+
+    expect(demo("estate-closeout")).toBe("https://estate-closeout.yorkstead.com");
     expect(demo("ticketwrap")).toBe("https://ticketwrap.yorkstead.com");
     expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
+    expect(demo("rework-flow")).toBe("https://rework-flow.yorkstead.com");
+
+    expect(walkthrough("estate-closeout")).toBe("https://cal.com/yorkstead/estate-sale-closeout-tool");
+    expect(walkthrough("ticketwrap")).toBe("https://cal.com/yorkstead/ticketwrap-demo");
+    expect(walkthrough("yard-pass")).toBe("https://cal.com/yorkstead/yardpass-demo");
+    expect(walkthrough("rework-flow")).toBe("https://cal.com/yorkstead/rework-flow-demo");
   });
 
-  test("demo links only on the live demos; Rework Flow is coming soon with none (spec 059)", () => {
-    expect(products).toHaveLength(4);
-    const estate = products.find((product) => product.id === "estate-closeout");
-    expect(estate?.links.map((link) => link.label)).toEqual(["Book a walkthrough"]);
-    for (const id of ["ticketwrap", "yard-pass"]) {
-      expect(products.find((product) => product.id === id)?.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
+  test("includes zero-friction demo note, custom walkthrough promise, hosting options, zero lock-in, and custom build callout (spec 060)", () => {
+    expect(demoFunnelNote).toContain("No login, no sales call");
+    expect(steps[1].body).toContain("company name, phone number, and shop terminology");
+    expect(hostingOptions.map((option) => option.title)).toEqual(["Managed Cloud Hosting", "Self-Hosted / Own Your Server"]);
+    expect(zeroLockIn).toHaveLength(3);
+    expect(customBuildCallout.body).toContain("Have a paper step or messy spreadsheet in a different industry?");
+  });
+
+  test("keeps dollar amounts, lease/rent wording, and technical vendor jargon off the homepage", () => {
+    for (const source of homeAndProducts) {
+      expect(source).not.toMatch(/\$\d/);
+      expect(source.toLowerCase()).not.toContain("lease");
+      expect(source.toLowerCase()).not.toContain("12 months");
+      for (const jargon of ["Vercel", "Docker", "PostgreSQL", "GitHub"]) {
+        expect(source).not.toContain(jargon);
+      }
     }
-    const rework = products.find((product) => product.id === "rework-flow");
-    expect(rework?.status).toBe("coming-soon");
-    expect(rework?.links).toEqual([]);
   });
 });
