@@ -12,6 +12,6 @@
 - [x] **T09** Update `lib/site-copy.test.ts` (all 4 demos, badges, walkthrough promise, hosting options, zero lock-in, custom build callout, forbidden jargon/pricing checks).
 - [x] **T10** Update `lib/contact.test.ts` (unit tests for optional `product` field).
 - [x] **T11** Update `docs/handoffs/CURRENT.md` with dated handoff entry.
-- [ ] **T12** Run full verification suite (`yorkstead:check`, `db:migrate:check`, `typecheck`, `lint`, `bun test` all pass; `bun run build` compiled 14/14 pages then exited 1 on pre-existing Next.js `SecurityFatalError` notice).
+- [x] **T12** Run full verification suite (`yorkstead:check`, `db:migrate:check`, `typecheck`, `lint`, `bun test`, `git diff --check` all pass; `bun run build` compiled 14/14 pages then exited 1 on pre-existing Next.js `SecurityFatalError` notice on `16.4.2`, resolved separately in PR #158).
 - [ ] **T13** Responsive/theme sanity check at `390px` and `1280px`.
-- [ ] **T14** PR gate: kept local on `feat/060-demo-funnel-ownership` pending owner decision on Next.js security upgrade notice.
+- [x] **T14** PR gate: pushed `feat/060-demo-funnel-ownership` and opened reviewable PR (separate from Next.js security upgrade PR #158).

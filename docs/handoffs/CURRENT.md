@@ -6,8 +6,8 @@
   - `components/site-header.tsx`: Navigation updated to `Products`, `How it works`, `The deal`, `Contact` (removing the broken `/#about` anchor).
   - `lib/contact.ts` & `components/contact-form.tsx`: Added optional `product` selector (`Which system are you looking at?`) included in Resend notification emails when selected; `/nonprofit` compatibility preserved.
   - `lib/site-copy.test.ts` & `lib/contact.test.ts`: Updated and added unit tests for all new copy, URLs, guardrails, and optional `product` handling.
-- Verification: `bun run yorkstead:check` PASS (62 spec directories); `bun run db:migrate:check` PASS (24 migrations); `bun run typecheck` PASS; `bun run lint` PASS; `bun test` 47 pass / 2 skipped (DB-gated migration protocol tests) / 0 fail; `git diff --check` clean. `bun run build` compiled and generated 14/14 static pages, then exited 1 on the pre-existing Next.js `SecurityFatalError` security-version notice (`next@16.4.2`).
-- Status: Committed locally on `feat/060-demo-funnel-ownership`; **not pushed or opened as a PR** pending owner decision on the Next.js security upgrade notice and responsive visual review (`390px`/`1280px`). No merge or deployment authorized.
+- Verification: `bun run yorkstead:check` PASS (62 spec directories); `bun run db:migrate:check` PASS (24 migrations); `bun run typecheck` PASS; `bun run lint` PASS; `bun test` 47 pass / 2 skipped (DB-gated migration protocol tests) / 0 fail; `git diff --check` clean. `bun run build` compiled and generated 14/14 static pages, then exited 1 on the pre-existing Next.js `SecurityFatalError` security-version notice (`next@16.4.2`). Separately, Next.js `16.4.2 → 16.5.1` security upgrade was verified in a clean worktree (all checks including `bun run build` exit 0) and opened as PR #158.
+- Status: Pushed `feat/060-demo-funnel-ownership` and opened reviewable PR; responsive visual review (`390px`/`1280px`) and merge/deployment remain owner-gated.
 
 # Active work — Home page flow rework (spec 059) — 2026-12-07
 
