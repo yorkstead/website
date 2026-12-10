@@ -4,7 +4,18 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { brand, brandMailto, brandPhoneHref } from "@/lib/brand";
-import { type Product, deal, pain, products, steps, ticker } from "@/lib/products";
+import {
+  type Product,
+  customBuildCallout,
+  dealIntro,
+  demoFunnelNote,
+  hostingOptions,
+  pain,
+  products,
+  steps,
+  ticker,
+  zeroLockIn,
+} from "@/lib/products";
 
 const organizationStructuredData = {
   "@context": "https://schema.org",
@@ -17,9 +28,6 @@ const organizationStructuredData = {
   founder: { "@type": "Person", name: brand.founder },
   areaServed: "US",
 };
-
-const liveProducts = products.filter((product) => product.status !== "coming-soon");
-const comingSoon = products.filter((product) => product.status === "coming-soon");
 
 const eyebrow = "font-mono text-[10px] uppercase tracking-[0.24em] text-primary";
 const primaryButton =
@@ -106,7 +114,7 @@ export default function Home() {
         <div>
           <div className={eyebrow}>Yorkstead Systems · Denver, Colorado</div>
           <h1 className="mt-5 text-5xl font-semibold leading-[.95] tracking-[-0.05em] sm:text-7xl">
-            Estate sales. Trade jobs. Salvage yards. <span className="text-primary">Real software, finally.</span>
+            Estate sales. Trade jobs. Rental yards. Cross-docks. <span className="text-primary">Real software, finally.</span>
           </h1>
           <p className="mt-6 max-w-xl text-xl font-medium leading-8 sm:text-2xl sm:leading-9">Pay once. Own it. No lifelong subscription.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -156,25 +164,22 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className={eyebrow}>The fix</div>
           <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">One system per industry. Built around the problem.</h2>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {liveProducts.map((product, index) => (
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">{demoFunnelNote}</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {products.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
-          {comingSoon.map((product) => (
-            <div key={product.id} className="reveal mt-5 flex flex-col gap-3 rounded-2xl border border-dashed border-border bg-card/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div>
-                <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold tracking-tight">{product.name}</h3>
-                  <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Coming soon</span>
-                </div>
-                <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">{product.problem} {product.summary}</p>
-              </div>
-              <a href="#contact" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-                {product.contactCta ?? "Get in touch"} <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
+          <div className="reveal mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-primary/35 bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="max-w-2xl">
+              <div className={eyebrow}>{customBuildCallout.eyebrow}</div>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">{customBuildCallout.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{customBuildCallout.body}</p>
             </div>
-          ))}
+            <a href={customBuildCallout.ctaHref} className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-4 text-sm font-medium text-primary transition hover:bg-primary/15">
+              {customBuildCallout.ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -205,14 +210,32 @@ export default function Home() {
           <h2 className="mt-3 text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">
             Pay once. <span className="text-primary">Own it.</span>
           </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {deal.map((item) => (
-              <div key={item.title} className="reveal rounded-2xl border border-border bg-card p-6">
-                <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-primary"><Check className="size-4" aria-hidden="true" /></span>
-                <h3 className="mt-4 text-xl font-semibold tracking-tight">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.body}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-7 text-muted-foreground">{dealIntro}</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {hostingOptions.map((option) => (
+              <div key={option.title} className="reveal rounded-2xl border border-border bg-card p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{option.label}</span>
+                  <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-primary"><Check className="size-4" aria-hidden="true" /></span>
+                </div>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight">{option.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{option.body}</p>
               </div>
             ))}
+          </div>
+          <div className="reveal mt-6 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
+            <div className={eyebrow}>Zero Lock-In Guarantee</div>
+            <div className="mt-5 grid gap-6 md:grid-cols-3">
+              {zeroLockIn.map((item) => (
+                <div key={item.title} className="flex items-start gap-3">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><Check className="size-3.5" aria-hidden="true" /></span>
+                  <div>
+                    <h3 className="text-base font-semibold tracking-tight">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <p className="reveal mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
             Founding-partner spots are open. Ask what that means for your business.
