@@ -4,9 +4,9 @@
 - [x] **T01** Create `specs/060-demo-funnel-and-ownership/spec.md`.
 - [x] **T02** Create `specs/060-demo-funnel-and-ownership/plan.md`.
 - [x] **T03** Create `specs/060-demo-funnel-and-ownership/tasks.md`.
-- [x] **T04** Update `lib/products.ts` (4 live demos, `in-development` badges, Yard Pass rental equipment check-ins, Rework Flow cross-docking + `cal.com` link, `demoFunnelNote`, `customBuildCallout`, 3-step `steps`, `dealIntro`, `hostingOptions`, `zeroLockIn`).
+- [x] **T04** Update `lib/products.ts` (`Estate Closeout` & `TicketWrap` `available` with live demos + walkthroughs; `Yard Pass` & `Rework Flow` `coming-soon` with walkthroughs only, rental equipment check-ins & cross-docking copy; `demoFunnelNote`, `customBuildCallout`, 3-step `steps`, `dealIntro`, `hostingOptions`, `zeroLockIn`).
 - [x] **T05** Update `components/site-header.tsx` (`Products`, `How it works`, `The deal`, `Contact`).
-- [x] **T06** Update `app/page.tsx` (Hero H1, `#products` 2×2 grid + note + Custom Industry Build Callout, `#how` Step 2 Custom Walkthrough Promise, `#deal` Cloud vs. Self-Hosted + Zero Lock-In Guarantee).
+- [x] **T06** Update `app/page.tsx` (Hero H1, `#products` 2×2 grid with `Live demo available` / `Coming soon` badges + note + Custom Industry Build Callout, `#how` Step 2 Custom Walkthrough Promise, `#deal` Cloud vs. Self-Hosted + Zero Lock-In Guarantee).
 - [x] **T07** Update `lib/contact.ts` (optional `product?: string` in payload, HTML email, and subject).
 - [x] **T08** Update `components/contact-form.tsx` (optional `Which system are you looking at?` `<select>`).
 - [x] **T09** Update `lib/site-copy.test.ts` (all 4 demos, badges, walkthrough promise, hosting options, zero lock-in, custom build callout, forbidden jargon/pricing checks).

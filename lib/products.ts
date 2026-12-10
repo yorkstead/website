@@ -22,7 +22,7 @@ export const products: Product[] = [
     id: "estate-closeout",
     name: "Estate Closeout",
     audience: "For estate sale companies",
-    status: "in-development",
+    status: "available",
     problem: "Closing out a sale shouldn't take a weekend of spreadsheets.",
     summary:
       "Bring in sales and payments, track commissions and expenses, reconcile, and hand the family a clear settlement packet.",
@@ -35,7 +35,7 @@ export const products: Product[] = [
     id: "ticketwrap",
     name: "TicketWrap",
     audience: "For HVAC, plumbing, electrical and fencing contractors",
-    status: "in-development",
+    status: "available",
     problem: "Extra work gets done on site, then never makes the invoice.",
     summary:
       "Techs add the extra work. The homeowner approves it on their own phone with no login, and the office sees every approved add-on before the final invoice.",
@@ -48,27 +48,21 @@ export const products: Product[] = [
     id: "yard-pass",
     name: "Yard Pass",
     audience: "For equipment rental yards",
-    status: "in-development",
+    status: "coming-soon",
     problem: "What went out, what came back, and what condition it was in is still on a clipboard.",
     summary:
       "Fast rental equipment check-ins at the counter or in the yard. Log condition photos, hours, and sign-off when gear leaves and returns so nothing gets lost or disputed.",
-    links: [
-      { label: "See a live demo", href: "https://yard-pass.yorkstead.com" },
-      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" },
-    ],
+    links: [{ label: "Book a walkthrough", href: "https://cal.com/yorkstead/yardpass-demo" }],
   },
   {
     id: "rework-flow",
     name: "Rework Flow",
     audience: "For cross-docking operations",
-    status: "in-development",
+    status: "coming-soon",
     problem: "Unplanned cross-dock rework is hard to prove, so it's hard to bill.",
     summary:
       "Capture before-and-after photos, materials used, labor, and a driver sign-off right on the dock so the office has clear proof for every invoice.",
-    links: [
-      { label: "See a live demo", href: "https://rework-flow.yorkstead.com" },
-      { label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" },
-    ],
+    links: [{ label: "Book a walkthrough", href: "https://cal.com/yorkstead/rework-flow-demo" }],
   },
 ];
 

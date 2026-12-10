@@ -31,24 +31,33 @@ describe("public site copy (spec 055–060)", () => {
     }
   });
 
-  test("wires all four live demos on their yorkstead.com subdomains and cal.com walkthroughs (spec 060)", () => {
+  test("wires live demos for Estate Closeout and TicketWrap and marks Yard Pass and Rework Flow coming soon (spec 060)", () => {
     expect(products).toHaveLength(4);
-    for (const product of products) {
-      expect(product.status).toBe("in-development");
-      expect(product.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
+    const byId = (id: string) => products.find((product) => product.id === id);
+    const demo = (id: string) => byId(id)?.links.find((link) => link.label === "See a live demo")?.href;
+    const walkthrough = (id: string) => byId(id)?.links.find((link) => link.label === "Book a walkthrough")?.href;
+
+    for (const id of ["estate-closeout", "ticketwrap"]) {
+      expect(byId(id)?.status).toBe("available");
+      expect(byId(id)?.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
     }
-    const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "See a live demo")?.href;
-    const walkthrough = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Book a walkthrough")?.href;
+    for (const id of ["yard-pass", "rework-flow"]) {
+      expect(byId(id)?.status).toBe("coming-soon");
+      expect(byId(id)?.links.map((link) => link.label)).toEqual(["Book a walkthrough"]);
+    }
 
     expect(demo("estate-closeout")).toBe("https://estate-closeout.yorkstead.com");
     expect(demo("ticketwrap")).toBe("https://ticketwrap.yorkstead.com");
-    expect(demo("yard-pass")).toBe("https://yard-pass.yorkstead.com");
-    expect(demo("rework-flow")).toBe("https://rework-flow.yorkstead.com");
+    expect(demo("yard-pass")).toBeUndefined();
+    expect(demo("rework-flow")).toBeUndefined();
 
     expect(walkthrough("estate-closeout")).toBe("https://cal.com/yorkstead/estate-sale-closeout-tool");
     expect(walkthrough("ticketwrap")).toBe("https://cal.com/yorkstead/ticketwrap-demo");
     expect(walkthrough("yard-pass")).toBe("https://cal.com/yorkstead/yardpass-demo");
     expect(walkthrough("rework-flow")).toBe("https://cal.com/yorkstead/rework-flow-demo");
+
+    expect(homeAndProducts[0]).toContain("Live demo available");
+    expect(homeAndProducts[0]).toContain("Coming soon");
   });
 
   test("includes zero-friction demo note, custom walkthrough promise, hosting options, zero lock-in, and custom build callout (spec 060)", () => {

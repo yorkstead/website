@@ -57,14 +57,14 @@ Preserve `BrandMark`, `ThemeToggle`, sticky backdrop blur, and mobile spacing.
 - Keep eyebrow `The fix` and H2 `One system per industry. Built around the problem.`
 - Add prominent zero-friction note directly below the H2:
   > **No login, no sales call—try it with sample data and hit Reset anytime.**
-- Use a balanced 2×2 grid (`grid gap-5 md:grid-cols-2`), with **all 4 products badged `In development`**, each pairing **`See a live demo`** (primary) + **`Book a walkthrough`** (secondary):
+- Use a balanced 2×2 grid (`grid gap-5 md:grid-cols-2`), with **Estate Closeout** and **TicketWrap** badged **`Live demo available`** (pairing **`See a live demo`** + **`Book a walkthrough`**) and **Yard Pass** and **Rework Flow** badged **`Coming soon`** (**`Book a walkthrough`** only; live demo URLs deferred until reworked):
 
-| # | Product | Audience | Plain-English Focus | Live Demo URL (`See a live demo`) | Walkthrough URL (`Book a walkthrough`) |
-|---|---|---|---|---|---|
-| 01 | **Estate Closeout** | For estate sale companies | Closing out a sale without a weekend of spreadsheets (sales, payments, commissions, expenses, reconciliation, family settlement packet). | `https://estate-closeout.yorkstead.com` | `https://cal.com/yorkstead/estate-sale-closeout-tool` |
-| 02 | **TicketWrap** | For HVAC, plumbing, electrical and fencing contractors | Extra work done on site approved on the homeowner's phone with no login so it makes the final invoice. | `https://ticketwrap.yorkstead.com` | `https://cal.com/yorkstead/ticketwrap-demo` |
-| 03 | **Yard Pass** | For equipment rental yards | **Rental equipment check-ins:** Track what went out, what came back, and its condition at check-in without clipboards or lost sheets. | `https://yard-pass.yorkstead.com` | `https://cal.com/yorkstead/yardpass-demo` |
-| 04 | **Rework Flow** | For cross-docking operations | **Cross-docking:** Unplanned dock work proved with before-and-after photos, materials used, and a sign-off so it actually gets billed. | `https://rework-flow.yorkstead.com` | `https://cal.com/yorkstead/rework-flow-demo` |
+| # | Product | Badge | Audience | Plain-English Focus | Live Demo URL (`See a live demo`) | Walkthrough URL (`Book a walkthrough`) |
+|---|---|---|---|---|---|---|
+| 01 | **Estate Closeout** | `Live demo available` | For estate sale companies | Closing out a sale without a weekend of spreadsheets (sales, payments, commissions, expenses, reconciliation, family settlement packet). | `https://estate-closeout.yorkstead.com` | `https://cal.com/yorkstead/estate-sale-closeout-tool` |
+| 02 | **TicketWrap** | `Live demo available` | For HVAC, plumbing, electrical and fencing contractors | Extra work done on site approved on the homeowner's phone with no login so it makes the final invoice. | `https://ticketwrap.yorkstead.com` | `https://cal.com/yorkstead/ticketwrap-demo` |
+| 03 | **Yard Pass** | `Coming soon` | For equipment rental yards | **Rental equipment check-ins:** Track what went out, what came back, and its condition at check-in without clipboards or lost sheets. | *Coming soon (deferred)* | `https://cal.com/yorkstead/yardpass-demo` |
+| 04 | **Rework Flow** | `Coming soon` | For cross-docking operations | **Cross-docking:** Unplanned dock work proved with before-and-after photos, materials used, and a sign-off so it actually gets billed. | *Coming soon (deferred)* | `https://cal.com/yorkstead/rework-flow-demo` |
 
 ### 3.4 Custom Industry Build Callout (Below Rework Flow in `#products`)
 Directly below the 2×2 grid, render a concise CTA banner matching existing dashed/card styling:
@@ -102,7 +102,7 @@ Add two clean, plainspoken blocks using existing card styling:
 ## 4. Acceptance Criteria & Verification Gates
 
 - [ ] Local feature branch created cleanly from fetched live `origin/main` (`c94e3218d1a35ac8c44358438ab55ed9fa554b46`).
-- [ ] All 4 products appear in a 2×2 grid, badged `In development`, with their `*.yorkstead.com` live demo URLs, `cal.com` walkthrough URLs, and *"No login, no sales call—try it with sample data and hit Reset anytime."* note.
+- [x] All 4 products appear in a 2×2 grid: **Estate Closeout** and **TicketWrap** badged `Live demo available` with `*.yorkstead.com` live demo URLs + `cal.com` walkthrough URLs; **Yard Pass** and **Rework Flow** badged `Coming soon` with `cal.com` walkthrough URLs only (live demo links deferred until reworked); plus *"No login, no sales call—try it with sample data and hit Reset anytime."* note.
 - [ ] Yard Pass describes **rental equipment check-ins**; Rework Flow describes **cross-docking**; Hero H1 reads `"Estate sales. Trade jobs. Rental yards. Cross-docks. Real software, finally."`
 - [ ] Custom Industry Build Callout appears below the product grid and links to `#contact`.
 - [ ] "How it works" Step 2 highlights a walkthrough copy branded with the buyer's company name, phone number, and shop terminology (e.g., Work Orders vs. Tickets, Change Orders vs. Add-ons).

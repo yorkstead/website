@@ -34,27 +34,36 @@ const primaryButton =
   "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary/90";
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
+  const badgeLabel =
+    product.status === "available"
+      ? "Live demo available"
+      : product.status === "coming-soon"
+        ? "Coming soon"
+        : "In development";
+  const badgeStyle =
+    product.status === "available"
+      ? "shrink-0 rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-primary"
+      : "shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground";
+
   return (
     <article className="reveal group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 sm:p-8">
       <div className="flex items-center justify-between gap-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">0{index + 1} · {product.audience}</span>
-        {product.status === "in-development" ? (
-          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">In development</span>
-        ) : null}
+        <span className={badgeStyle}>{badgeLabel}</span>
       </div>
       <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{product.problem}</h3>
       <p className="mt-4 flex-1 text-base leading-7 text-muted-foreground">
         <span className="font-semibold text-foreground">{product.name}.</span> {product.summary}
       </p>
-      <div className="mt-6 flex flex-wrap gap-2">
-        {product.links.map((link, i) => (
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        {product.links.map((link) => (
           <a
             key={link.label}
             href={link.href}
             target="_blank"
             rel="noreferrer"
             className={
-              i === 0
+              link.label === "See a live demo"
                 ? "inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
                 : "inline-flex h-11 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium transition hover:border-primary/40"
             }
@@ -62,6 +71,11 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             {link.label} <MoveUpRight className="size-3.5" aria-hidden="true" />
           </a>
         ))}
+        {product.status === "coming-soon" ? (
+          <span className="inline-flex h-11 items-center px-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            Live demo coming soon
+          </span>
+        ) : null}
       </div>
     </article>
   );
