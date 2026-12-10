@@ -22,6 +22,9 @@ const retiredPublicPages: Array<[string, string]> = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   async redirects() {
     return [
       // Earlier cards pointed at /connect. Temporary so it can be repointed.
