@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
   <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#11161D" />
-  <polyline points="248,408 512,248 776,408" fill="none" stroke="#F7F6F0" stroke-width="44" stroke-linecap="square" stroke-linejoin="miter" />
-  <polygon points="332,424 584,424 672,512 672,764 332,764" fill="none" stroke="#F7F6F0" stroke-width="40" stroke-linejoin="miter" />
-  <polygon points="584,424 584,512 672,512" fill="#0A84FF" />
-  <line x1="394" y1="536" x2="546" y2="536" stroke="#F7F6F0" stroke-width="34" stroke-linecap="square" />
-  <line x1="394" y1="606" x2="594" y2="606" stroke="#F7F6F0" stroke-width="34" stroke-linecap="square" />
-  <line x1="394" y1="676" x2="512" y2="676" stroke="#F7F6F0" stroke-width="34" stroke-linecap="square" />
-  <circle cx="676" cy="686" r="106" fill="#11161D" />
-  <circle cx="676" cy="686" r="84" fill="#16A34A" />
-  <polyline points="638,688 666,716 718,656" fill="none" stroke="#F7F6F0" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" />
+  <polyline points="172,380 512,172 852,380" fill="none" stroke="#F7F6F0" stroke-width="54" stroke-linecap="square" stroke-linejoin="miter" />
+  <polygon points="272,396 604,396 716,508 716,836 272,836" fill="none" stroke="#F7F6F0" stroke-width="48" stroke-linejoin="miter" />
+  <polygon points="604,396 604,508 716,508" fill="#0A84FF" />
+  <line x1="350" y1="536" x2="554" y2="536" stroke="#F7F6F0" stroke-width="42" stroke-linecap="square" />
+  <line x1="350" y1="628" x2="616" y2="628" stroke="#F7F6F0" stroke-width="42" stroke-linecap="square" />
+  <line x1="350" y1="720" x2="512" y2="720" stroke="#F7F6F0" stroke-width="42" stroke-linecap="square" />
+  <circle cx="724" cy="738" r="130" fill="#11161D" />
+  <circle cx="724" cy="738" r="104" fill="#16A34A" />
+  <polyline points="676,740 712,776 776,700" fill="none" stroke="#F7F6F0" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter" />
 </svg>

@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="relative border-t border-border px-4 py-8 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <BrandLogo size={28} />
+          <BrandLogo size={36} />
           <span>© {new Date().getFullYear()} {brand.name} · Denver, Colorado</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

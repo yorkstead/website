@@ -11,7 +11,7 @@ export default function OpenGraphImage() {
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", overflow: "hidden", background: "#11161D", color: "#F7F6F0", padding: "66px 72px", border: "1px solid #2A3442" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <img src={yorksteadDarkLogoDataUri} width={44} height={44} alt="" style={{ objectFit: "contain" }} />
+          <img src={yorksteadDarkLogoDataUri} width={64} height={64} alt="" style={{ objectFit: "contain" }} />
           <div style={{ display: "flex", alignItems: "center", fontSize: 24, fontWeight: 700, letterSpacing: 7 }}>{brand.wordmark}<span style={{ color: "#0A84FF" }}>{brand.domainSuffix}</span></div>
         </div>
         <div style={{ display: "flex", padding: "10px 16px", border: "1px solid #2A3442", borderRadius: 8, color: "#9AA4B2", fontSize: 14, letterSpacing: 3 }}>DENVER, COLORADO</div>

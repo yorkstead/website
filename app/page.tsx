@@ -58,7 +58,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
     <article className="reveal group flex flex-col rounded-xl border border-border bg-card p-6 transition duration-200 hover:border-foreground/30 sm:p-8">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <YorksteadAppIcon id={iconId} size={44} className="shrink-0" />
+          <YorksteadAppIcon id={iconId} size={56} className="shrink-0" />
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">0{index + 1} · {product.audience}</span>
         </div>
         <span className={badgeStyle}>

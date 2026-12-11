@@ -3,7 +3,7 @@ import { YorksteadSystemsIcon } from "@/components/yorkstead-icons";
 import { brand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
-export function BrandLogo({ className, size = 24 }: { className?: string; size?: number }) {
+export function BrandLogo({ className, size = 40 }: { className?: string; size?: number }) {
   return (
     <span className={cn("relative inline-flex shrink-0 items-center justify-center", className)} style={{ width: size, height: size }} aria-hidden="true">
       <YorksteadSystemsIcon size={size} />
