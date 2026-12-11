@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Card, CardContent } from "@/components/ui/card";
+import { type AppIconId, YorksteadAppIcon } from "@/components/yorkstead-icons";
 import { brand, brandMailto, brandPhoneHref } from "@/lib/brand";
 import {
   type Product,
@@ -29,11 +30,19 @@ const organizationStructuredData = {
   areaServed: "US",
 };
 
-const eyebrow = "font-mono text-[10px] uppercase tracking-[0.24em] text-primary";
+const PRODUCT_ICON_MAP: Record<string, AppIconId> = {
+  "estate-closeout": "estate-closeout",
+  ticketwrap: "ticketwrap",
+  "yard-pass": "yardpass",
+  "rework-flow": "rework-flow",
+};
+
+const eyebrow = "font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text";
 const primaryButton =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary/90";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90";
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
+  const iconId = PRODUCT_ICON_MAP[product.id] ?? "yorkstead-systems";
   const badgeLabel =
     product.status === "available"
       ? "Live demo available"
@@ -42,14 +51,20 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         : "In development";
   const badgeStyle =
     product.status === "available"
-      ? "shrink-0 rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-primary"
+      ? "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-success/35 bg-success-soft px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-success-foreground"
       : "shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground";
 
   return (
-    <article className="reveal group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 sm:p-8">
-      <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">0{index + 1} · {product.audience}</span>
-        <span className={badgeStyle}>{badgeLabel}</span>
+    <article className="reveal group flex flex-col rounded-xl border border-border bg-card p-6 transition duration-200 hover:border-foreground/30 sm:p-8">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <YorksteadAppIcon id={iconId} size={56} className="shrink-0" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">0{index + 1} · {product.audience}</span>
+        </div>
+        <span className={badgeStyle}>
+          {product.status === "available" ? <span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> : null}
+          {badgeLabel}
+        </span>
       </div>
       <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{product.problem}</h3>
       <p className="mt-4 flex-1 text-base leading-7 text-muted-foreground">
@@ -79,7 +94,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 function HeroVisual() {
   return (
     <div className="relative mx-auto mt-14 h-72 w-full max-w-md lg:mt-0 lg:h-96" aria-hidden="true">
-      <div className="float-slow absolute left-0 top-4 w-[62%] -rotate-6 rounded-xl border border-border bg-card p-4 shadow-md">
+      <div className="float-slow absolute left-0 top-4 w-[62%] -rotate-6 rounded-xl border border-border bg-card p-4">
         <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">sheet_final_v7(2)</div>
         <div className="mt-3 space-y-2">
           {[78, 52, 90, 40, 66].map((w, i) => (
@@ -89,18 +104,18 @@ function HeroVisual() {
             </div>
           ))}
         </div>
-        <div className="mt-3 rounded bg-warning/20 px-2 py-1 font-mono text-[9px] text-muted-foreground">TODO: ask Dave about this</div>
+        <div className="mt-3 rounded border border-warning-border bg-warning px-2 py-1 font-mono text-[9px] font-semibold text-warning-foreground">TODO: ask Dave about this</div>
       </div>
-      <div className="float-slow-b absolute right-0 top-24 w-[66%] rotate-3 rounded-2xl border border-primary/40 bg-card p-5 shadow-xl shadow-primary/15 lg:top-28">
+      <div className="float-slow-b absolute right-0 top-24 w-[66%] rotate-3 rounded-xl border border-foreground/25 bg-card p-5 lg:top-28">
         <div className="flex items-center gap-2">
-          <span className="grid size-6 place-items-center rounded-full bg-success text-primary-foreground"><Check className="size-3.5" /></span>
+          <span className="grid size-6 place-items-center rounded-full bg-success text-white"><Check className="size-3.5" /></span>
           <span className="text-sm font-semibold">Approved by customer</span>
         </div>
         <div className="mt-4 space-y-2">
           <div className="h-2 w-4/5 rounded bg-primary/25" />
           <div className="h-2 w-3/5 rounded bg-primary/15" />
         </div>
-        <div className="mt-4 flex items-center justify-between rounded-lg bg-primary/10 px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-primary">
+        <div className="mt-4 flex items-center justify-between rounded-lg border border-primary/25 bg-primary-soft px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary-text">
           <span>On the invoice</span><span>Done</span>
         </div>
       </div>
@@ -115,7 +130,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationStructuredData).replace(/</g, "\\u003c") }}
       />
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_75%_0%,color-mix(in_oklab,var(--primary)_15%,transparent),transparent_38%)]" />
       <SiteHeader />
 
       {/* 1. Hook */}
@@ -191,7 +205,7 @@ export default function Home() {
             <div className="absolute left-5 top-5 hidden h-px w-[calc(100%-2.5rem)] bg-border md:block" aria-hidden="true" />
             {steps.map((step, index) => (
               <li key={step.title} className="reveal relative flex gap-4 md:block">
-                <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-primary font-mono text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30">{index + 1}</span>
+                <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-primary font-mono text-sm font-semibold text-primary-foreground">{index + 1}</span>
                 <div className="md:mt-5">
                   <h3 className="text-xl font-semibold tracking-tight">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.body}</p>
@@ -236,7 +250,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <p className="reveal mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+          <p className="reveal mt-6 inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-4 py-2 text-sm font-medium text-primary-text">
             Founding-partner spots are open. Ask what that means for your business.
           </p>
         </div>
@@ -254,7 +268,7 @@ export default function Home() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {bringYourProblem.pillars.map((pillar) => (
               <div key={pillar.step} className="reveal rounded-2xl border border-border bg-card p-6 sm:p-7">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{pillar.step}</div>
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">{pillar.step}</div>
                 <h3 className="mt-3 text-xl font-semibold tracking-tight">{pillar.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{pillar.body}</p>
               </div>
@@ -286,7 +300,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Card className="bg-background/70 shadow-lg">
+          <Card className="bg-card">
             <CardContent className="p-6 sm:p-8">
               <ContactForm />
             </CardContent>
