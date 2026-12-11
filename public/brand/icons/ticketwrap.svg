@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
-  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#11161D" />
-  <path d="M 204 196 H 756 V 476 A 50 50 0 0 0 756 576 V 816 H 204 V 576 A 50 50 0 0 0 204 476 Z" fill="none" stroke="#F7F6F0" stroke-width="50" stroke-linejoin="miter" />
-  <line x1="308" y1="318" x2="650" y2="318" stroke="#F7F6F0" stroke-width="44" stroke-linecap="square" />
-  <line x1="308" y1="412" x2="556" y2="412" stroke="#F7F6F0" stroke-width="44" stroke-linecap="square" />
-  <line x1="286" y1="526" x2="674" y2="526" stroke="#F7F6F0" stroke-width="24" stroke-dasharray="34 38" stroke-linecap="butt" />
-  <rect x="308" y="636" width="264" height="54" fill="#0A84FF" />
-  <circle cx="724" cy="738" r="130" fill="#11161D" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" width="1024" height="1024" fill="none">
+  <style>:root{color:#11161D}@media(prefers-color-scheme:dark){:root{color:#F7F6F0}}</style>
+  <path d="M 594 816 H 204 V 576 A 50 50 0 0 0 204 476 V 196 H 756 V 476 A 50 50 0 0 0 756 576 V 606" fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" />
+  <line x1="308" y1="318" x2="650" y2="318" stroke="currentColor" stroke-width="44" stroke-linecap="square" />
+  <line x1="308" y1="412" x2="556" y2="412" stroke="currentColor" stroke-width="44" stroke-linecap="square" />
+  <line x1="286" y1="526" x2="674" y2="526" stroke="currentColor" stroke-width="24" stroke-dasharray="34 38" stroke-linecap="butt" />
+  <rect x="308" y="636" width="260" height="54" fill="#0A84FF" />
   <circle cx="724" cy="738" r="104" fill="#16A34A" />
-  <polyline points="676,740 712,776 776,700" fill="none" stroke="#F7F6F0" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter" />
+  <polyline points="676,740 712,776 776,700" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter" />
 </svg>

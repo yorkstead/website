@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
-  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="#11161D" />
-  <rect x="208" y="736" width="608" height="40" fill="#F7F6F0" />
-  <rect x="224" y="776" width="80" height="50" fill="#F7F6F0" />
-  <rect x="472" y="776" width="80" height="50" fill="#F7F6F0" />
-  <rect x="720" y="776" width="80" height="50" fill="#F7F6F0" />
-  <rect x="284" y="532" width="456" height="190" fill="none" stroke="#F7F6F0" stroke-width="46" stroke-linejoin="miter" />
-  <rect x="360" y="340" width="304" height="180" fill="none" stroke="#F7F6F0" stroke-width="46" stroke-linejoin="miter" />
-  <rect x="524" y="390" width="88" height="60" fill="#FDE68A" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" width="1024" height="1024" fill="none">
+  <style>:root{color:#11161D}@media(prefers-color-scheme:dark){:root{color:#F7F6F0}}</style>
+  <rect x="208" y="736" width="608" height="40" fill="currentColor" />
+  <rect x="224" y="776" width="80" height="50" fill="currentColor" />
+  <rect x="472" y="776" width="80" height="50" fill="currentColor" />
+  <rect x="720" y="776" width="80" height="50" fill="currentColor" />
+  <rect x="284" y="532" width="456" height="190" fill="none" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" />
+  <rect x="360" y="340" width="304" height="180" fill="none" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" />
+  <rect x="524" y="390" width="88" height="60" fill="#FDE68A" stroke="currentColor" stroke-width="16" />
   <polyline points="206,480 206,210 756,210" fill="none" stroke="#0A84FF" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter" />
   <polygon points="822,210 730,156 730,264" fill="#0A84FF" />
   <polyline points="812,330 812,566" fill="none" stroke="#0A84FF" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter" />
