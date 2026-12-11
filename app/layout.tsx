@@ -4,8 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { brand } from "@/lib/brand";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteURL),
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem enableColorScheme disableTransitionOnChange storageKey="yorkstead-theme">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} enableColorScheme disableTransitionOnChange storageKey="yorkstead-theme">
           {children}
         </ThemeProvider>
       </body>

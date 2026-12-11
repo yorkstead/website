@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default function CardPage() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_42%)]" />
-
       <div className="relative mx-auto max-w-md px-4 pb-16">
         <header className="flex items-center justify-between py-4">
           <BrandMark showDescriptor={false} />
