@@ -1,3 +1,11 @@
+# Active work — "Bring us your problem" workflow-gap section (spec 061) — 2026-12-10
+
+- Branch: `feat/061-bring-your-problem-section` from verified `origin/main` (`358f22016722bf0bf4d584f7819ff5cbda13f9a6`). Spec: [`specs/061-bring-your-problem-section/`](../../specs/061-bring-your-problem-section/).
+- Changes:
+  - `lib/products.ts` & `app/page.tsx`: Replaced the small dashed `customBuildCallout` banner with a dedicated `<section id="custom">` ("Bring us your problem") right after `#products` and before `#how`, explaining how all 4 systems were researched from real workflow gaps (whether paper/clipboards or holes in existing software) and inviting other businesses to bring their workflow gaps to Yorkstead (`#contact`).
+  - `lib/site-copy.test.ts`: Updated assertions for `bringYourProblem`.
+- Verification: `bun run verify` (`yorkstead:check` PASS 63 spec dirs, `db:migrate:check` PASS 24 migrations, `lint` PASS, `typecheck` PASS, `bun test` 47 pass / 2 skipped / 0 fail, `bun run build` PASS exit 0 on Next.js `16.5.1` generating `14/14` static pages) and `git diff --check` PASS.
+
 # Active work — All 4 live demos available & `rework.yorkstead.com` URL (spec 060 follow-up) — 2026-12-10
 
 - Branch: `fix/all-live-demos-rework-url` from verified `origin/main` (`1fbce8d850520591e17855610ffb195f6eb23afb`, after PR #158 and PR #159 merged).

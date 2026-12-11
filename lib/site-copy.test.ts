@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { brand } from "@/lib/brand";
 import { cardContact } from "@/lib/contact-card";
-import { customBuildCallout, demoFunnelNote, hostingOptions, products, steps, zeroLockIn } from "@/lib/products";
+import { bringYourProblem, demoFunnelNote, hostingOptions, products, steps, zeroLockIn } from "@/lib/products";
 
 const publicSources = ["app/page.tsx", "app/card/page.tsx", "app/privacy/page.tsx", "lib/products.ts", "lib/brand.ts"].map((path) => readFileSync(path, "utf8"));
 const homeAndProducts = ["app/page.tsx", "lib/products.ts"].map((path) => readFileSync(path, "utf8"));
@@ -56,12 +56,15 @@ describe("public site copy (spec 055–060)", () => {
     }
   });
 
-  test("includes zero-friction demo note, custom walkthrough promise, hosting options, zero lock-in, and custom build callout (spec 060)", () => {
+  test("includes zero-friction demo note, custom walkthrough promise, hosting options, zero lock-in, and bring-your-problem section (spec 060–061)", () => {
     expect(demoFunnelNote).toContain("No login, no sales call");
     expect(steps[1].body).toContain("company name, phone number, and shop terminology");
     expect(hostingOptions.map((option) => option.title)).toEqual(["Managed Cloud Hosting", "Self-Hosted / Own Your Server"]);
     expect(zeroLockIn).toHaveLength(3);
-    expect(customBuildCallout.body).toContain("Have a paper step or messy spreadsheet in a different industry?");
+    expect(bringYourProblem.title).toContain("gaps in real workflows");
+    expect(bringYourProblem.secondaryLead).toContain("gap in the system you already use");
+    expect(bringYourProblem.pillars).toHaveLength(3);
+    expect(bringYourProblem.ctaHref).toBe("#contact");
   });
 
   test("keeps dollar amounts, lease/rent wording, and technical vendor jargon off the homepage", () => {
