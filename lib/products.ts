@@ -105,7 +105,23 @@ export const pain = [
   "“Where did we write that down?”",
 ] as const;
 
-export const ticker = ["Paper tickets", "Group texts", "Sticky notes", "Spreadsheets", "Somebody's memory", "Photos on a phone"] as const;
+export const ticker = [
+  "Estate Sale Companies",
+  "HVAC & Plumbing",
+  "Equipment Rental Yards",
+  "Freight & Cross-Dock",
+  "Electrical Contractors",
+  "Roofing & Restoration",
+  "Towing & Recovery",
+  "Roll-Off & Dumpster",
+  "Concrete & Excavation",
+  "Commercial Cleaning",
+  "Landscaping & Irrigation",
+  "Auto Body & Fleet Shops",
+  "Property Management",
+  "Lumber & Building Supply",
+  "Self-Storage & Warehousing",
+] as const;
 
 export const steps = [
   {
