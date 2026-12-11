@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs><mask id="yorkstead-systems-h" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="128" cy="126" r="4.5" fill="#000"/></mask></defs>
+<g mask="url(#yorkstead-systems-h)" stroke-linecap="round" fill="none" stroke-width="28">
+<path d="M128 126 V222 M42 40 L128 126" stroke="#FFFFFF"/>
+<path d="M128 126 L214 40" stroke="#1A85FF"/>
+<circle cx="128" cy="126" r="22" fill="#1A85FF" stroke="none"/></g>
+</svg>

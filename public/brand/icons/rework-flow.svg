@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" width="1024" height="1024" fill="none">
-  <style>:root{color:#11161D}@media(prefers-color-scheme:dark){:root{color:#F7F6F0}}</style>
-  <rect x="208" y="736" width="608" height="40" fill="currentColor" />
-  <rect x="224" y="776" width="80" height="50" fill="currentColor" />
-  <rect x="472" y="776" width="80" height="50" fill="currentColor" />
-  <rect x="720" y="776" width="80" height="50" fill="currentColor" />
-  <rect x="284" y="532" width="456" height="190" fill="none" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" />
-  <rect x="360" y="340" width="304" height="180" fill="none" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" />
-  <rect x="524" y="390" width="88" height="60" fill="#FDE68A" stroke="currentColor" stroke-width="16" />
-  <polyline points="206,480 206,210 756,210" fill="none" stroke="#0A84FF" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter" />
-  <polygon points="822,210 730,156 730,264" fill="#0A84FF" />
-  <polyline points="812,330 812,566" fill="none" stroke="#0A84FF" stroke-width="46" stroke-linecap="square" stroke-linejoin="miter" />
-  <polygon points="812,634 758,542 866,542" fill="#0A84FF" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<style>:root{color:#111520;--yorkstead-tape:#111520}@media(prefers-color-scheme:dark){:root{color:#FFFFFF;--yorkstead-tape:#DCE2EB}}</style>
+<defs><mask id="rework-flow-m" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><path d="M148 156 L172 180 L216 128" stroke="#000" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+<g mask="url(#rework-flow-m)"><path d="M133.7 48.5 L160.3 61.5 L82.3 99.5 V129.5 L55.7 108.5 L55.7 86.5 Z" fill="var(--yorkstead-tape, #111520)" stroke="var(--yorkstead-tape, #111520)" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M108 36 L186 74 L186 178 L108 216 L30 178 L30 74 Z"/><path d="M30 74 L108 112 L186 74 M108 112 V216"/></g></g>
+<path d="M148 156 L172 180 L216 128" stroke="#1A85FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
