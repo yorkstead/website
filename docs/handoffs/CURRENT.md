@@ -1,3 +1,11 @@
+# Active work — Move "Bring us your problem" above contact form (spec 061 follow-up) — 2026-12-10
+
+- Branch: `fix/move-bring-your-problem-above-contact` from verified `origin/main` (`439e92aea3b5c44cce8a9943b71ed757173b0eed`, after PR #161 merged).
+- Changes:
+  - `app/page.tsx`: Moved `<section id="custom">` ("Bring us your problem") from between `#products`/`#how` to right above `<section id="contact">` (after `#deal`).
+  - `lib/site-copy.test.ts`, `specs/061-bring-your-problem-section/{spec,plan}.md`: Added section-order test (`#deal` < `#custom` < `#contact`) and updated placement notes.
+- Verification: `bun run verify` (`yorkstead:check` PASS 63 spec dirs, `db:migrate:check` PASS 24 migrations, `lint` PASS, `typecheck` PASS, `bun test` 47 pass / 2 skipped / 0 fail, `bun run build` PASS exit 0 on Next.js `16.5.1` generating `14/14` static pages) and `git diff --check` PASS.
+
 # Active work — "Bring us your problem" workflow-gap section (spec 061) — 2026-12-10
 
 - Branch: `feat/061-bring-your-problem-section` from verified `origin/main` (`358f22016722bf0bf4d584f7819ff5cbda13f9a6`). Spec: [`specs/061-bring-your-problem-section/`](../../specs/061-bring-your-problem-section/).

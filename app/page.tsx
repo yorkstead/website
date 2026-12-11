@@ -182,32 +182,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4b. Bring us your problem */}
-      <section id="custom" className="relative scroll-mt-16 border-t border-border py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className={eyebrow}>{bringYourProblem.eyebrow}</div>
-          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{bringYourProblem.title}</h2>
-          <div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
-            <p>{bringYourProblem.lead}</p>
-            <p className="text-foreground/90">{bringYourProblem.secondaryLead}</p>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {bringYourProblem.pillars.map((pillar) => (
-              <div key={pillar.step} className="reveal rounded-2xl border border-border bg-card p-6 sm:p-7">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{pillar.step}</div>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight">{pillar.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{pillar.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="reveal mt-8">
-            <a href={bringYourProblem.ctaHref} className={primaryButton}>
-              {bringYourProblem.ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* 5. How it works */}
       <section id="how" className="relative scroll-mt-16 border-y border-border bg-card/40 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -265,6 +239,32 @@ export default function Home() {
           <p className="reveal mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
             Founding-partner spots are open. Ask what that means for your business.
           </p>
+        </div>
+      </section>
+
+      {/* 6b. Bring us your problem */}
+      <section id="custom" className="relative scroll-mt-16 border-t border-border py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className={eyebrow}>{bringYourProblem.eyebrow}</div>
+          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{bringYourProblem.title}</h2>
+          <div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
+            <p>{bringYourProblem.lead}</p>
+            <p className="text-foreground/90">{bringYourProblem.secondaryLead}</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {bringYourProblem.pillars.map((pillar) => (
+              <div key={pillar.step} className="reveal rounded-2xl border border-border bg-card p-6 sm:p-7">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{pillar.step}</div>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">{pillar.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="reveal mt-8">
+            <a href={bringYourProblem.ctaHref} className={primaryButton}>
+              {bringYourProblem.ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 

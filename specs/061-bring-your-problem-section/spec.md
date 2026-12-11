@@ -11,7 +11,7 @@
 
 Right after the four live demo cards (`#products`), the homepage had only a small dashed banner (`"Don't see your industry here?"`) that only mentioned paper steps and messy spreadsheets. It did not explain **how** the four systems were researched from real workflow gaps—or that many shops already have software with a specific hole or gap that forces their crew back onto texts, spreadsheets, or clipboards.
 
-**Outcome:** Replace the small dashed banner with a dedicated **"Bring us your problem"** section (`#custom`) right after `#products` and before `#how`, showing how the four apps were researched from real workflow gaps and inviting other businesses to bring their own workflow gaps to Yorkstead.
+**Outcome:** Replace the small dashed banner with a dedicated **"Bring us your problem"** section (`#custom`) placed right above `#contact` (after `#deal`), showing how the four apps were researched from real workflow gaps and inviting other businesses to bring their own workflow gaps to Yorkstead.
 
 ---
 
@@ -23,7 +23,7 @@ Right after the four live demo cards (`#products`), the homepage had only a smal
 
 ---
 
-## 3. Section Content (`#custom`, after `#products`)
+## 3. Section Content (`#custom`, right above `#contact`)
 
 - **Eyebrow:** `Bring us your problem`
 - **Headline:** `None of these started as software ideas. They started as gaps in real workflows.`
