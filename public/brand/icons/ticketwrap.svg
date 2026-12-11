@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" width="1024" height="1024" fill="none">
-  <style>:root{color:#11161D}@media(prefers-color-scheme:dark){:root{color:#F7F6F0}}</style>
-  <path d="M 594 816 H 204 V 576 A 50 50 0 0 0 204 476 V 196 H 756 V 476 A 50 50 0 0 0 756 576 V 606" fill="none" stroke="currentColor" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" />
-  <line x1="308" y1="318" x2="650" y2="318" stroke="currentColor" stroke-width="44" stroke-linecap="square" />
-  <line x1="308" y1="412" x2="556" y2="412" stroke="currentColor" stroke-width="44" stroke-linecap="square" />
-  <line x1="286" y1="526" x2="674" y2="526" stroke="currentColor" stroke-width="24" stroke-dasharray="34 38" stroke-linecap="butt" />
-  <rect x="308" y="636" width="260" height="54" fill="#0A84FF" />
-  <circle cx="724" cy="738" r="104" fill="#16A34A" />
-  <polyline points="676,740 712,776 776,700" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="square" stroke-linejoin="miter" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<style>:root{color:#111520;--yorkstead-tape:#111520}@media(prefers-color-scheme:dark){:root{color:#FFFFFF;--yorkstead-tape:#DCE2EB}}</style>
+<g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200 74 H170 V86.3 A76 76 0 1 1 104 48 H200"/>
+<rect x="200" y="34" width="18" height="54" rx="3"/>
+<path d="M66 186 L56 214 M142 186 L152 214"/>
+<rect x="34" y="214" width="140" height="16" rx="3"/>
+<circle cx="104" cy="124" r="46"/>
+</g><path d="M117.0 124.0 Q137.9 126.4 123.2 160.2" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M110.5 135.3 Q118.9 154.6 82.3 158.8" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M97.5 135.3 Q85.0 152.2 63.0 122.6" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M91.0 124.0 Q70.1 121.6 84.8 87.8" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M97.5 112.7 Q89.1 93.4 125.7 89.2" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M110.5 112.7 Q123.0 95.8 145.0 125.4" stroke="#1A85FF" stroke-width="6.5" fill="none" stroke-linecap="round"/><circle cx="104" cy="124" r="10" fill="currentColor"/>
 </svg>

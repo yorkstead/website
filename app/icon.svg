@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" width="1024" height="1024" fill="none">
-  <style>:root{color:#11161D}@media(prefers-color-scheme:dark){:root{color:#F7F6F0}}</style>
-  <line x1="476" y1="492" x2="248" y2="264" stroke="currentColor" stroke-width="92" stroke-linecap="round" />
-  <line x1="512" y1="578" x2="512" y2="796" stroke="currentColor" stroke-width="92" stroke-linecap="round" />
-  <line x1="548" y1="492" x2="776" y2="264" stroke="#0A84FF" stroke-width="92" stroke-linecap="round" />
-  <path fill-rule="evenodd" d="M 512 456 A 72 72 0 1 0 512 600 A 72 72 0 1 0 512 456 Z M 512 510 A 18 18 0 1 1 512 546 A 18 18 0 1 1 512 510 Z" fill="#0A84FF" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<style>:root{color:#111520;--yorkstead-tape:#111520}@media(prefers-color-scheme:dark){:root{color:#FFFFFF;--yorkstead-tape:#DCE2EB}}</style>
+<defs><mask id="yorkstead-systems-h" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="128" cy="126" r="4.5" fill="#000"/></mask></defs>
+<g mask="url(#yorkstead-systems-h)" stroke-linecap="round" fill="none" stroke-width="28">
+<path d="M128 126 V222 M42 40 L128 126" stroke="currentColor"/>
+<path d="M128 126 L214 40" stroke="#1A85FF"/>
+<circle cx="128" cy="126" r="22" fill="#1A85FF" stroke="none"/></g>
 </svg>
