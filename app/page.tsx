@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { brand, brandMailto, brandPhoneHref } from "@/lib/brand";
 import {
   type Product,
-  customBuildCallout,
+  bringYourProblem,
   dealIntro,
   demoFunnelNote,
   hostingOptions,
@@ -179,14 +179,30 @@ export default function Home() {
               <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
-          <div className="reveal mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-primary/35 bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="max-w-2xl">
-              <div className={eyebrow}>{customBuildCallout.eyebrow}</div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">{customBuildCallout.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{customBuildCallout.body}</p>
-            </div>
-            <a href={customBuildCallout.ctaHref} className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-primary/35 bg-primary/10 px-4 text-sm font-medium text-primary transition hover:bg-primary/15">
-              {customBuildCallout.ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* 4b. Bring us your problem */}
+      <section id="custom" className="relative scroll-mt-16 border-t border-border py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className={eyebrow}>{bringYourProblem.eyebrow}</div>
+          <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{bringYourProblem.title}</h2>
+          <div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
+            <p>{bringYourProblem.lead}</p>
+            <p className="text-foreground/90">{bringYourProblem.secondaryLead}</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {bringYourProblem.pillars.map((pillar) => (
+              <div key={pillar.step} className="reveal rounded-2xl border border-border bg-card p-6 sm:p-7">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{pillar.step}</div>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">{pillar.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="reveal mt-8">
+            <a href={bringYourProblem.ctaHref} className={primaryButton}>
+              {bringYourProblem.ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
         </div>

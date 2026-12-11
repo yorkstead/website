@@ -72,11 +72,30 @@ export const products: Product[] = [
   },
 ];
 
-export const customBuildCallout = {
-  eyebrow: "Other industries",
-  title: "Don't see your industry here?",
-  body: "Have a paper step or messy spreadsheet in a different industry? Tell us how your shop runs—we build focused, single-purpose operational systems you own outright in weeks, not months.",
-  ctaLabel: "Tell us how your shop runs",
+export const bringYourProblem = {
+  eyebrow: "Bring us your problem",
+  title: "None of these started as software ideas. They started as gaps in real workflows.",
+  lead: "Every system above came from the same process: talking with the people who actually do the work, finding the step that still falls through the cracks—whether it runs on paper and clipboards or sits in a hole their current software doesn't cover—and building one focused tool that closes it cleanly.",
+  secondaryLead:
+    "Have a paper step, a messy spreadsheet, or a gap in the system you already use? Bring it to us. We do the same thing for your shop—building a focused operational system that fits alongside how you already work, owned outright in weeks, not months.",
+  pillars: [
+    {
+      step: "01",
+      title: "Research the real workflow",
+      body: "We start with how your crew actually moves a job from start to finish—where your current software stops short and details spill into spreadsheets, texts, or memory—not a generic feature checklist.",
+    },
+    {
+      step: "02",
+      title: "Close the exact gap",
+      body: "Estate Closeout filled the weekend closeout gap after the register. TicketWrap caught the on-site add-ons slipping past invoicing. Yard Pass and Rework Flow closed the equipment check-in and cross-dock holes clipboards were patching. One system, one real problem solved.",
+    },
+    {
+      step: "03",
+      title: "Do the same for your business",
+      body: "Tell us what your current setup misses or makes harder than it should be. We study your workflow, build a working version around your terms and rules, prove it fits, and hand it over as a system you own.",
+    },
+  ],
+  ctaLabel: "Bring us your problem",
   ctaHref: "#contact",
 } as const;
 
