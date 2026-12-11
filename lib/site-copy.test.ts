@@ -65,6 +65,9 @@ describe("public site copy (spec 055–060)", () => {
     expect(bringYourProblem.secondaryLead).toContain("gap in the system you already use");
     expect(bringYourProblem.pillars).toHaveLength(3);
     expect(bringYourProblem.ctaHref).toBe("#contact");
+    const pageSource = homeAndProducts[0];
+    expect(pageSource.indexOf('id="deal"')).toBeLessThan(pageSource.indexOf('id="custom"'));
+    expect(pageSource.indexOf('id="custom"')).toBeLessThan(pageSource.indexOf('id="contact"'));
   });
 
   test("keeps dollar amounts, lease/rent wording, and technical vendor jargon off the homepage", () => {
