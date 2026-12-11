@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="antialiased">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} enableColorScheme disableTransitionOnChange storageKey="yorkstead-theme">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} enableColorScheme disableTransitionOnChange storageKey="yorkstead-theme">
           {children}
         </ThemeProvider>
       </body>
