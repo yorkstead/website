@@ -153,7 +153,7 @@ export default function Home() {
       </section>
 
       {/* 2. Ticker */}
-      <div className="relative border-y border-border bg-card/60 py-3" aria-hidden="true">
+      <div className="relative overflow-hidden border-y border-border bg-card/60 py-3" aria-hidden="true">
         <div className="marquee flex w-max gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex gap-10">
