@@ -80,4 +80,12 @@ describe("public site copy (spec 055–060)", () => {
       }
     }
   });
+
+  test("serves a self-unregistering sw.js to clear retired pre-spec-055 PWA caches", () => {
+    const sw = readFileSync("public/sw.js", "utf8");
+    expect(sw).toContain("self.skipWaiting()");
+    expect(sw).toContain("caches.delete");
+    expect(sw).toContain("self.registration.unregister()");
+    expect(sw).not.toContain("caches.open");
+  });
 });
