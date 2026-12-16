@@ -1,4 +1,4 @@
-Contact: mailto:hello@yorkstead.com
+Contact: mailto:sales@yorkstead.com
 Expires: 2027-12-14T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://www.yorkstead.com/.well-known/security.txt

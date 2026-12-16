@@ -1,3 +1,14 @@
+# Active work — Final Website Alignment (YS-APP-001 / Spec 062) — 2026-12-16
+
+- Branch: `feat/062-final-website-alignment` from verified `origin/main` (`9aa315ce4bf86b43eb99db0791809302da54a3e6`), with PR #169 (`275f7676cb8377cda457872ca803c83264304d32`) cherry-picked and `public/.well-known/security.txt` updated to `mailto:sales@yorkstead.com`. Spec: [`specs/062-final-website-alignment/`](../../specs/062-final-website-alignment/).
+- Changes:
+  - `components/site-header.tsx`, `lib/brand.ts`, `lib/products.ts`, `app/page.tsx`, `app/globals.css`: Aligned homepage to the 6-section IA (`Introduction`, `Products` with `#how` purchase journey, `Custom Systems`, `Ownership`, `About`, `Contact`), 4-link nav (`Products`, `Custom Systems`, `Ownership`, `Contact`), and clean 2-row mobile header; removed ticker/pain bands, unused CSS animations, and general founding-partner promo; set `Rework Flow` to `in-development` (`Live demo · In development`); distinguished perpetual product licensing from client-owned custom code; removed unverified demo/portability claims; added `#about` resolving `/about` and `/brandon-york` redirects.
+  - `next.config.ts` & `public/brandon-york.vcf`: Removed stale static vCard and added permanent redirect `/brandon-york.vcf` -> `/card/vcard`.
+  - `package.json`, `docker-compose.yml`, `README.md`, `.env.example`, `specs/INDEX.md`: Moved `@neondatabase/serverless`, `pg`, and `qrcode` to `devDependencies`; removed unused `docker-compose.yml`; updated active docs and spec index (next free number `063`).
+  - `lib/site-copy.test.ts` & `lib/contact.test.ts`: Updated IA/copy/redirect assertions and added mocked Resend success & failure tests.
+- Verification: `bun run verify` (`yorkstead:check` PASS 64 spec dirs, `db:migrate:check` PASS 24 migrations, `lint` PASS, `typecheck` PASS, `bun test` 52 pass / 2 skipped / 0 fail, `bun run build` PASS 15/15 static pages), `bun audit --audit-level=critical` PASS, `git diff --check` PASS, clean no-DB build + `bun run start` route/redirect/header smoke test PASS, and desktop (`1280×800`) & mobile (`390×844`) browser checks PASS.
+- Status: Reviewable PR opened; merge, production deployment, external TicketWrap demo check, and YS-PROD-001 remain owner-gated.
+
 # Active work — Self-unregistering `sw.js` cleanup for retired PWA (2026-12-12)
 
 - Branch: `fix/self-unregister-retired-sw` from verified `origin/main` (`a84bcf5b139b1ca532da413463d2e86097151007`).

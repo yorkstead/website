@@ -9,10 +9,10 @@ export const brand = {
   founder: "Brandon York",
   descriptor: "Software for the jobs nobody built software for",
   audienceLine: "Licensed systems for the work an industry still does by hand.",
-  positioning: "Yorkstead Systems finds the step in a business that still runs on paper, texts and memory, builds the system for it, and licenses it to every business in that industry with the same gap.",
+  positioning: "Yorkstead Systems fixes the work before selling the software: we find what makes a job harder than it needs to be and build the smallest complete system that solves it—primarily as licensed industry products, alongside problem-led custom systems.",
   promise: "Software for the jobs nobody built software for.",
   socialTitle: "Yorkstead Systems | Software for the jobs nobody built software for",
-  socialDescription: "We find work an industry still does by hand, build the system for it, and license it industry by industry. Estate Closeout for estate sale companies. TicketWrap for trades contractors.",
+  socialDescription: "Yorkstead Systems fixes the work before selling the software. Licensed industry products (Estate Closeout, TicketWrap, Yard Pass, Rework Flow) and problem-led custom systems.",
   emailFromName: "Brandon York | Yorkstead Systems",
   serviceSignals: ["Find the gap", "Build the system", "License it"],
 } as const;
