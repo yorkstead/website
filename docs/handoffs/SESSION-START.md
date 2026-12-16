@@ -1,6 +1,6 @@
 # Session start
 
-Use this procedure at the start of every new or resumed agent session (Claude, OpenCode, or any other worker; roles in `docs/dev-workflow.md`). Recover context from the repository and live Git/GitHub evidence; previous conversations are not required. Initialization produces a status report, not permission to implement or release.
+Use this procedure at the start of every new or resumed agent session (Antigravity orchestrator, delegated coding/review workers such as OpenCode, or any other worker; roles in `docs/dev-workflow.md`). Recover context from the repository and live Git/GitHub evidence; previous conversations are not required. Initialization produces a status report, not permission to implement or release.
 
 ## 1. Recover instructions and scope
 
