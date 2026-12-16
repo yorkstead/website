@@ -1,27 +1,27 @@
 # Yorkstead spec-driven dev workflow
 
-Shared across all Yorkstead repos. System: [GitHub Spec Kit](https://github.com/github/spec-kit) v1.4.4 with the OpenCode integration, using Yorkstead's own templates in `.specify/templates/overrides/`. Roles: **Claude** is project manager and spec owner, **OpenCode** agents implement and review, **Brandon** is the owner and holds every gate.
+Shared across all Yorkstead repos. System: [GitHub Spec Kit](https://github.com/github/spec-kit) v1.4.4 with the OpenCode integration, using Yorkstead's own templates in `.specify/templates/overrides/`. Roles: **Brandon** is the owner and holds every scope, merge, and production deployment gate; **ChatGPT** handles product discovery, architecture, and Markdown handoffs (plus architecture/acceptance review on request); **Antigravity (Gemini Neon orchestrator)** discusses the handoff, owns the final repository specification set, delegates implementation, and owns PR engineering review; delegated coding/review workers (including **OpenCode** `developer` and `reviewer` agents, Claude Code, or Codex when invoked) execute tasks without owning specs or PR approval; **Claude** handles business operations only.
 
 ## The loop
 
 | # | Step | Who | Output | Gate |
 |---|---|---|---|---|
-| 1 | Intake | Brandon → Claude | Row in `specs/INDEX.md` with the next free number | |
-| 2 | Specify | Claude (`/speckit.specify`) | `specs/NNN-slug/spec.md` | |
-| 3 | Clarify | Claude asks, Brandon answers (`/speckit.clarify`) | Answers folded into the spec | **Brandon approves the spec** |
-| 4 | Plan | Claude (`/speckit.plan`) | `plan.md` with the file list implementers may touch | |
-| 5 | Tasks | Claude (`/speckit.tasks`, then `/speckit.analyze`) | `tasks.md`, each task sized to one session with a verify step | |
-| 6 | Implement | OpenCode `developer` agent | Commits, ticked tasks, `verification.md`, `CURRENT.md` entry, draft PR | |
-| 7 | Review | Claude against acceptance criteria; OpenCode `reviewer` agent on a different model for risky changes | APPROVE / REQUEST CHANGES | |
+| 1 | Intake & handoff | Brandon + ChatGPT → Antigravity orchestrator | Structured Markdown handoff; row in `specs/INDEX.md` with the next free number | |
+| 2 | Specify | Antigravity orchestrator | `specs/NNN-slug/spec.md` | |
+| 3 | Clarify | Antigravity orchestrator asks, Brandon answers | Answers folded into the spec | **Brandon approves the spec** |
+| 4 | Plan | Antigravity orchestrator | `plan.md` with the file list implementers may touch | |
+| 5 | Tasks | Antigravity orchestrator | `tasks.md`, each task sized to one session with a verify step | |
+| 6 | Implement | Antigravity orchestrator / delegated worker (e.g. OpenCode `developer`) | Commits, ticked tasks, `verification.md`, `CURRENT.md` entry, draft PR | |
+| 7 | Review | Antigravity orchestrator (delegating independent review, e.g. OpenCode `reviewer` on a different model, when warranted; ChatGPT architecture/acceptance review on request) | APPROVE / REQUEST CHANGES | |
 | 8 | Merge | Brandon | Merged PR | **Brandon merges** |
-| 9 | Release and close | Brandon deploys/migrates; Claude updates INDEX and CURRENT | Spec marked Done | **Brandon approves production** |
+| 9 | Release and close | Brandon deploys/migrates; Antigravity orchestrator updates INDEX and CURRENT | Spec marked Done | **Brandon approves production** |
 
 Rules: one implementer per task at a time; scope changes go into the spec first; no claimed check without real output; agents never contact customers.
 
 ## Numbering
 Take the next number after the highest in `specs/` (Spec Kit's `create-new-feature.sh` does this). Never reuse a number. Older duplicates are listed in `specs/INDEX.md` and keep their folder names.
 
-## Handoff packet (Claude → OpenCode)
+## Handoff packet (Antigravity orchestrator → delegated worker / OpenCode)
 
 ```markdown
 # Handoff: <repo> spec NNN-slug, tasks T001 to T004
