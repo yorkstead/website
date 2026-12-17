@@ -2,7 +2,7 @@
 
 Created 2026-11-25 (spec 054). Navigation aid only, not authorization to implement, merge, or deploy. Status is copied from each spec's own status line and may be stale; verify against merged PRs and `docs/handoffs/CURRENT.md`.
 
-**Next free number:** 063. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
+**Next free number:** 064. Take the next number after the highest folder; never reuse one (Spec Kit's `.specify/scripts/bash/create-new-feature.sh` does this).
 
 **Reused numbers** (kept as-is; always cite the full folder name): 021, 036.
 
@@ -72,3 +72,4 @@ Created 2026-11-25 (spec 054). Navigation aid only, not authorization to impleme
 | [060-demo-funnel-and-ownership](060-demo-funnel-and-ownership/spec.md) | Feature: Zero-friction demo funnel and true ownership options | Review |
 | [061-bring-your-problem-section](061-bring-your-problem-section/spec.md) | Feature: "Bring us your problem" workflow-gap section | Review |
 | [062-final-website-alignment](062-final-website-alignment/spec.md) | Feature: Final Website Alignment (YS-APP-001) | In progress |
+| [063-bound-rate-limit-cache](063-bound-rate-limit-cache/spec.md) | Security: Bound public form rate-limit cache (YS-SEC-001) | Review |
