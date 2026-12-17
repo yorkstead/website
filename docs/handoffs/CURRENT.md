@@ -1,3 +1,13 @@
+# Active work — Bound public form rate-limit cache (YS-SEC-001 / Spec 063) — 2026-12-17
+
+- Branch: `fix/063-bound-rate-limit-cache` from verified `origin/main` (`b32c2c5da1c63ddaa78642a1ab2baa62aef8409b`, after PR #171 merged). Spec: [`specs/063-bound-rate-limit-cache/`](../../specs/063-bound-rate-limit-cache/).
+- Changes:
+  - `lib/rate-limit.ts`: Enforced hard `MAX_KEYS = 5000` cap (never exceeded, even temporarily) with an indexed binary min-heap (`expiryHeap`) for $O(\log K)$ expiry tracking and bounded per-request reclamation (`CLEANUP_BUDGET = 16`). Active records are never displaced; new untracked keys fail closed (`true`) when all 5,000 slots hold unexpired entries. Preserved 5-request / 10-minute sliding window and `contact` / `nonprofit` scopes; documented per-instance serverless limitations and capacity-exhaustion behavior; added `getRateLimitCacheSize()` and `getRateLimitStats()`.
+  - `lib/rate-limit.test.ts`: Added regression tests for 20,000 distinct keys within one window, active-record non-displacement, full-cache existing-client rate limiting, expiry reclamation, separate `contact`/`nonprofit` scopes + `resetRateLimits()`, and bounded cleanup under sustained traffic.
+  - `specs/063-bound-rate-limit-cache/*`, `specs/INDEX.md`: Added Spec 063 artifacts and advanced next free spec number to `064`.
+- Verification: Before/after 20k-key benchmark improved from `1757.19 ms` (0 blocked, 20,000 keys retained) to `11.31 ms` (15,000 blocked, 5,000 keys retained). `bun run verify` (`yorkstead:check` PASS 65 spec dirs, `db:migrate:check` PASS 24 migrations, `lint` PASS, `typecheck` PASS, `bun test` 56 pass / 2 skipped / 0 fail, `bun run build` PASS 15/15 static pages), `bun audit --audit-level=critical` PASS, and `git diff --check` PASS.
+- Status: Reviewable PR opened; merge and production deployment remain owner-gated.
+
 # Active work — Final Website Alignment (YS-APP-001 / Spec 062) — 2026-12-16
 
 - Branch: `feat/062-final-website-alignment` from verified `origin/main` (`9aa315ce4bf86b43eb99db0791809302da54a3e6`), with PR #169 (`275f7676cb8377cda457872ca803c83264304d32`) cherry-picked and `public/.well-known/security.txt` updated to `mailto:sales@yorkstead.com`. Spec: [`specs/062-final-website-alignment/`](../../specs/062-final-website-alignment/).
