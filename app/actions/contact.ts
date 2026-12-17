@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { brand } from "@/lib/brand";
+import { clientKey, rateLimited } from "@/lib/rate-limit";
 import { readContactPayload, sendContactEmail, validateContactPayload, type ContactErrors } from "@/lib/contact";
 
 export type ContactState = {
@@ -12,6 +14,8 @@ export type ContactState = {
 export async function submitContact(_: ContactState, formData: FormData): Promise<ContactState> {
   // Honeypot: bots fill the hidden "website" field. Pretend it worked.
   if (String(formData.get("website") ?? "").trim()) return { status: "success", message: "Thanks. Brandon will get back to you soon." };
+
+  if (rateLimited(clientKey(await headers(), "contact"))) return { status: "error", message: `Too many messages. Please email ${brand.email} or try again later.` };
 
   const payload = readContactPayload(formData);
   const errors = validateContactPayload(payload);

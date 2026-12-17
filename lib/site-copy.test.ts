@@ -2,15 +2,29 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { brand } from "@/lib/brand";
 import { cardContact } from "@/lib/contact-card";
-import { bringYourProblem, demoFunnelNote, hostingOptions, products, steps, zeroLockIn } from "@/lib/products";
+import {
+  aboutContent,
+  bringYourProblem,
+  demoFunnelNote,
+  hostingNote,
+  ownershipModels,
+  products,
+  steps,
+} from "@/lib/products";
 
-const publicSources = ["app/page.tsx", "app/card/page.tsx", "app/privacy/page.tsx", "lib/products.ts", "lib/brand.ts"].map((path) => readFileSync(path, "utf8"));
+const publicSources = [
+  "app/page.tsx",
+  "app/card/page.tsx",
+  "app/privacy/page.tsx",
+  "lib/products.ts",
+  "lib/brand.ts",
+].map((path) => readFileSync(path, "utf8"));
 const homeAndProducts = ["app/page.tsx", "lib/products.ts"].map((path) => readFileSync(path, "utf8"));
 
-describe("public site copy (spec 055–060)", () => {
-  test("leads with the licensed-product direction", () => {
+describe("public site copy and IA (spec 055–062)", () => {
+  test("leads with the licensed-product direction and lists all 4 products", () => {
     expect(products.map((product) => product.name)).toEqual(["Estate Closeout", "TicketWrap", "Yard Pass", "Rework Flow"]);
-    expect(brand.positioning).toContain("license");
+    expect(brand.positioning).toContain("Fix the work before selling the software".toLowerCase().replace("fix", "fixes"));
   });
 
   test("uses only the current business phone and a real sending address", () => {
@@ -21,22 +35,44 @@ describe("public site copy (spec 055–060)", () => {
       expect(source).not.toMatch(/515[-.\s]?8456|331[-.\s]?4865/);
       expect(source).not.toContain("hello@yorkstead.com");
     }
+    const securityTxt = readFileSync("public/.well-known/security.txt", "utf8");
+    expect(securityTxt).toContain("mailto:sales@yorkstead.com");
+    expect(securityTxt).not.toContain("hello@yorkstead.com");
   });
 
-  test("does not present demos as clients or keep the old custom-build pitch", () => {
+  test("does not present demos as clients or keep retired/unverified claims", () => {
     for (const source of publicSources) {
-      for (const retired of ["Denver Express", "240 Union", "240.yorkstead.com", "Ellwood", "Union OS", "Software you buy once", "$7,500", "/dashboard"]) {
+      for (const retired of [
+        "Denver Express",
+        "240 Union",
+        "240.yorkstead.com",
+        "Ellwood",
+        "Union OS",
+        "Software you buy once",
+        "$7,500",
+        "/dashboard",
+        "No login, no sales call",
+        "hit Reset anytime",
+        "Founding-partner spots are open",
+        "turnkey package",
+        "Switch hosting anytime",
+        "one-click",
+      ]) {
         expect(source).not.toContain(retired);
       }
     }
   });
 
-  test("wires all four live demos on their yorkstead.com subdomains and cal.com walkthroughs (spec 060)", () => {
+  test("wires all four live demos and distinguishes Rework Flow as in-development (spec 062)", () => {
     expect(products).toHaveLength(4);
     for (const product of products) {
-      expect(product.status).toBe("available");
       expect(product.links.map((link) => link.label)).toEqual(["See a live demo", "Book a walkthrough"]);
     }
+    expect(products.find((p) => p.id === "estate-closeout")?.status).toBe("available");
+    expect(products.find((p) => p.id === "ticketwrap")?.status).toBe("available");
+    expect(products.find((p) => p.id === "yard-pass")?.status).toBe("available");
+    expect(products.find((p) => p.id === "rework-flow")?.status).toBe("in-development");
+
     const demo = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "See a live demo")?.href;
     const walkthrough = (id: string) => products.find((product) => product.id === id)?.links.find((link) => link.label === "Book a walkthrough")?.href;
 
@@ -51,26 +87,48 @@ describe("public site copy (spec 055–060)", () => {
     expect(walkthrough("rework-flow")).toBe("https://cal.com/yorkstead/rework-flow-demo");
 
     expect(homeAndProducts[0]).toContain("Live demo available");
-    for (const source of homeAndProducts) {
-      expect(source).not.toContain("rework-flow.yorkstead.com");
-    }
+    expect(homeAndProducts[0]).toContain("Live demo · In development");
   });
 
-  test("includes zero-friction demo note, custom walkthrough promise, hosting options, zero lock-in, and bring-your-problem section (spec 060–061)", () => {
-    expect(demoFunnelNote).toContain("No login, no sales call");
-    expect(steps[1].body).toContain("company name, phone number, and shop terminology");
-    expect(hostingOptions.map((option) => option.title)).toEqual(["Managed Cloud Hosting", "Self-Hosted / Own Your Server"]);
-    expect(zeroLockIn).toHaveLength(3);
-    expect(bringYourProblem.title).toContain("gaps in real workflows");
-    expect(bringYourProblem.secondaryLead).toContain("gap in the system you already use");
+  test("implements 6-section homepage IA, 4-item navigation, and valid redirect anchors", () => {
+    const headerSource = readFileSync("components/site-header.tsx", "utf8");
+    expect(headerSource).toContain('href: "/#products", label: "Products"');
+    expect(headerSource).toContain('href: "/#custom", label: "Custom Systems"');
+    expect(headerSource).toContain('href: "/#ownership", label: "Ownership"');
+    expect(headerSource).toContain('href: "/#contact", label: "Contact"');
+    expect(headerSource).not.toContain("/#deal");
+
+    const pageSource = homeAndProducts[0];
+    const order = ['id="products"', 'id="how"', 'id="custom"', 'id="ownership"', 'id="about"', 'id="contact"'];
+    for (let i = 0; i < order.length - 1; i++) {
+      expect(pageSource.indexOf(order[i])).toBeGreaterThan(-1);
+      expect(pageSource.indexOf(order[i])).toBeLessThan(pageSource.indexOf(order[i + 1]));
+    }
+    expect(pageSource).not.toContain("marquee");
+    expect(pageSource).not.toContain("Sound familiar?");
+
+    // Verify every #anchor destination in next.config.ts exists on app/page.tsx
+    const nextConfigSource = readFileSync("next.config.ts", "utf8");
+    const anchorMatches = [...nextConfigSource.matchAll(/\/#([a-z-]+)/g)].map((m) => m[1]);
+    expect(anchorMatches.length).toBeGreaterThan(0);
+    for (const anchor of new Set(anchorMatches)) {
+      expect(pageSource).toContain(`id="${anchor}"`);
+    }
+    expect(nextConfigSource).toContain('source: "/brandon-york.vcf", destination: "/card/vcard"');
+  });
+
+  test("distinguishes product licensing from custom-system code ownership without dollar amounts", () => {
+    expect(demoFunnelNote).toContain("working demo");
+    expect(steps).toHaveLength(3);
     expect(bringYourProblem.pillars).toHaveLength(3);
     expect(bringYourProblem.ctaHref).toBe("#contact");
-    const pageSource = homeAndProducts[0];
-    expect(pageSource.indexOf('id="deal"')).toBeLessThan(pageSource.indexOf('id="custom"'));
-    expect(pageSource.indexOf('id="custom"')).toBeLessThan(pageSource.indexOf('id="contact"'));
-  });
+    expect(ownershipModels.map((m) => m.label)).toEqual(["Products", "Custom Systems"]);
+    expect(ownershipModels[0].points.join(" ")).toContain("perpetual license");
+    expect(ownershipModels[1].points.join(" ")).toContain("client-specific code");
+    expect(ownershipModels[1].points.join(" ")).toContain("reusable building blocks");
+    expect(hostingNote.body).toContain("environment you control");
+    expect(aboutContent.principles).toHaveLength(3);
 
-  test("keeps dollar amounts, lease/rent wording, and technical vendor jargon off the homepage", () => {
     for (const source of homeAndProducts) {
       expect(source).not.toMatch(/\$\d/);
       expect(source.toLowerCase()).not.toContain("lease");

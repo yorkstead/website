@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, mock, test } from "bun:test";
 import { contactEmailHTML, readContactPayload, sendContactEmail, validateContactPayload } from "@/lib/contact";
 
 function form(values: Record<string, string>) {
@@ -9,9 +9,22 @@ function form(values: Record<string, string>) {
 
 describe("contact form", () => {
   const savedKey = process.env.RESEND_API_KEY;
+  const savedRecipient = process.env.CONTACT_NOTIFICATION_EMAIL;
+  const savedOwner = process.env.OWNER_EMAIL;
+  const savedFrom = process.env.CONTACT_FROM_EMAIL;
+  const originalFetch = globalThis.fetch;
+
   afterEach(() => {
     if (savedKey === undefined) delete process.env.RESEND_API_KEY;
     else process.env.RESEND_API_KEY = savedKey;
+    if (savedRecipient === undefined) delete process.env.CONTACT_NOTIFICATION_EMAIL;
+    else process.env.CONTACT_NOTIFICATION_EMAIL = savedRecipient;
+    if (savedOwner === undefined) delete process.env.OWNER_EMAIL;
+    else process.env.OWNER_EMAIL = savedOwner;
+    if (savedFrom === undefined) delete process.env.CONTACT_FROM_EMAIL;
+    else process.env.CONTACT_FROM_EMAIL = savedFrom;
+    globalThis.fetch = originalFetch;
+    mock.restore();
   });
 
   test("trims, lowercases the email, caps field lengths, and handles optional product", () => {
@@ -49,5 +62,51 @@ describe("contact form", () => {
   test("reports not-configured instead of throwing when email is not set up", async () => {
     delete process.env.RESEND_API_KEY;
     expect(await sendContactEmail("Website inquiry", { name: "Pat", email: "pat@example.com", company: "", message: "hello there" })).toEqual({ sent: false, reason: "not-configured" });
+  });
+
+  test("returns sent: true when mocked Resend API succeeds", async () => {
+    process.env.RESEND_API_KEY = "re_test_mock_key";
+    process.env.CONTACT_NOTIFICATION_EMAIL = "sales@yorkstead.com";
+    process.env.CONTACT_FROM_EMAIL = "Yorkstead <sales@yorkstead.com>";
+
+    const fetchMock = mock(async () =>
+      new Response(JSON.stringify({ id: "email_mock_123" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const result = await sendContactEmail("Website inquiry", {
+      name: "Pat",
+      email: "pat@example.com",
+      company: "Acme",
+      product: "Yard Pass",
+      message: "We still track check-ins on paper.",
+    });
+    expect(result).toEqual({ sent: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  test("returns sent: false with reason failed when mocked Resend API returns an error", async () => {
+    process.env.RESEND_API_KEY = "re_test_mock_key";
+    process.env.CONTACT_NOTIFICATION_EMAIL = "sales@yorkstead.com";
+
+    const fetchMock = mock(async () =>
+      new Response(JSON.stringify({ statusCode: 500, message: "Upstream error", name: "application_error" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const result = await sendContactEmail("Website inquiry", {
+      name: "Pat",
+      email: "pat@example.com",
+      company: "",
+      message: "We still track check-ins on paper.",
+    });
+    expect(result).toEqual({ sent: false, reason: "failed" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

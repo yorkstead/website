@@ -1,5 +1,5 @@
-// The products shown on the homepage. Copy here is public: keep it to what the
-// product does today, with no pricing, client names, or customer data.
+// The products and offerings shown on the homepage. Copy here is public: keep
+// it to verified capabilities, with no pricing, client names, or customer data.
 export type ProductLink = { label: string; href: string };
 
 export type Product = {
@@ -11,11 +11,10 @@ export type Product = {
   problem: string;
   summary: string;
   links: ProductLink[];
-  // Link text for the contact fallback when a product has no demo or booking link yet.
   contactCta?: string;
 };
 
-export const demoFunnelNote = "No login, no sales call—try it with sample data and hit Reset anytime.";
+export const demoFunnelNote = "Explore a working demo of each system or book a walkthrough tailored to your workflow.";
 
 export const products: Product[] = [
   {
@@ -61,7 +60,7 @@ export const products: Product[] = [
     id: "rework-flow",
     name: "Rework Flow",
     audience: "For cross-docking operations",
-    status: "available",
+    status: "in-development",
     problem: "Unplanned cross-dock rework is hard to prove, so it's hard to bill.",
     summary:
       "Capture before-and-after photos, materials used, labor, and a driver sign-off right on the dock so the office has clear proof for every invoice.",
@@ -72,82 +71,92 @@ export const products: Product[] = [
   },
 ];
 
+export const steps = [
+  {
+    title: "Try a live demo",
+    body: "Explore a working version of the system to see how it handles the job before scheduling a call.",
+  },
+  {
+    title: "Book a walkthrough",
+    body: "Tell us how your shop runs and we walk through a copy tailored with your company name, contact details, and shop terminology.",
+  },
+  {
+    title: "Deploy and own",
+    body: "Once you confirm the fit, we set up your instance under a perpetual license—hosted by Yorkstead or configured for hosting you control.",
+  },
+] as const;
+
 export const bringYourProblem = {
-  eyebrow: "Bring us your problem",
-  title: "None of these started as software ideas. They started as gaps in real workflows.",
-  lead: "Every system above came from the same process: talking with the people who actually do the work, finding the step that still falls through the cracks—whether it runs on paper and clipboards or sits in a hole their current software doesn't cover—and building one focused tool that closes it cleanly.",
+  eyebrow: "Custom systems · Secondary offering",
+  title: "Need help with a different workflow gap?",
+  lead: "Our primary focus is licensed industry products, but every one of them started by studying real work on the floor. When an off-the-shelf product doesn't fit, we take on focused problem-led discovery.",
   secondaryLead:
-    "Have a paper step, a messy spreadsheet, or a gap in the system you already use? Bring it to us. We do the same thing for your shop—building a focused operational system that fits alongside how you already work, owned outright in weeks, not months.",
+    "Software is the tool, not the product. Sometimes the smallest fix is connecting existing tools or automating one step; when dedicated software is warranted, we build only what solves the problem.",
   pillars: [
     {
       step: "01",
-      title: "Research the real workflow",
-      body: "We start with how your crew actually moves a job from start to finish—where your current software stops short and details spill into spreadsheets, texts, or memory—not a generic feature checklist.",
+      title: "Study the real workflow",
+      body: "We map how your crew actually moves a job from start to finish—where current software stops short and details spill into spreadsheets, texts, or memory.",
     },
     {
       step: "02",
-      title: "Close the exact gap",
-      body: "Estate Closeout filled the weekend closeout gap after the register. TicketWrap caught the on-site add-ons slipping past invoicing. Yard Pass and Rework Flow closed the equipment check-in and cross-dock holes clipboards were patching. One system, one real problem solved.",
+      title: "Connect or automate first",
+      body: "If integrating the tools you already have or automating a manual handoff solves the bottleneck, we recommend that before writing new software.",
     },
     {
       step: "03",
-      title: "Do the same for your business",
-      body: "Tell us what your current setup misses or makes harder than it should be. We study your workflow, build a working version around your terms and rules, prove it fits, and hand it over as a system you own.",
+      title: "Build only what's warranted",
+      body: "When a dedicated tool is the right answer, we build the smallest complete system around your shop's terms and hand it over with clear documentation.",
     },
   ],
-  ctaLabel: "Bring us your problem",
+  ctaLabel: "Tell us about your workflow",
   ctaHref: "#contact",
 } as const;
 
-export const pain = [
-  "“I'll add it to the sheet later.”",
-  "“Did the customer ever sign off on that?”",
-  "“Where did we write that down?”",
-] as const;
+export const ownershipIntro = "Software should be an asset you control, not an indefinite rental. Ownership terms differ cleanly between our products and custom-built systems.";
 
-export const ticker = ["Paper tickets", "Group texts", "Sticky notes", "Spreadsheets", "Somebody's memory", "Photos on a phone"] as const;
-
-export const steps = [
+export const ownershipModels = [
   {
-    title: "Try the live demo",
-    body: "No login, no sales call—try a working version with sample data and hit Reset anytime to see if it fits your shop.",
+    label: "Products",
+    title: "Perpetual Product License",
+    points: [
+      "One-time perpetual license—pay in full or spread over six months, with no recurring software subscription.",
+      "You own your business data in a standard database.",
+      "Hosting independence: choose optional Yorkstead-managed hosting or run on hosting you control.",
+    ],
   },
   {
-    title: "Book a custom walkthrough",
-    body: "Tell us how your shop runs and we spin up a copy branded with your company name, phone number, and shop terminology (like Work Orders vs. Tickets, or Change Orders vs. Add-ons) so you see your actual workflow in action.",
-  },
-  {
-    title: "Make it yours",
-    body: "Once you've seen it work for your business, we finish the setup and hand over your own copy—hosted by us or delivered to run on your own server.",
-  },
-] as const;
-
-export const dealIntro = "One license for the system, yours to keep. Pay in full, or spread it over six months.";
-
-export const hostingOptions = [
-  {
-    label: "Option 01",
-    title: "Managed Cloud Hosting",
-    body: "Hosting is included to start, then we host, monitor, and back up your copy for a small flat monthly fee—zero IT headaches.",
-  },
-  {
-    label: "Option 02",
-    title: "Self-Hosted / Own Your Server",
-    body: "Want it on your own server or local network—even a machine you run yourself? We deliver a turnkey package you run and control completely.",
+    label: "Custom Systems",
+    title: "Client-Owned Custom Code",
+    points: [
+      "You own the client-specific code written for your organization.",
+      "Yorkstead retains its reusable building blocks and grants you a free perpetual license to use them inside your application.",
+      "Documented and structured for maintainability and operational independence.",
+    ],
   },
 ] as const;
 
-export const zeroLockIn = [
-  {
-    title: "Your brand & shop terms",
-    body: "Set up with your company name, phone number, and the everyday language your crew actually uses.",
-  },
-  {
-    title: "Full standard database ownership",
-    body: "Your records stay in a standard database you own and can export anytime—no proprietary traps.",
-  },
-  {
-    title: "Switch hosting anytime",
-    body: "Move between Managed Cloud Hosting and Self-Hosted whenever you want, with zero penalties.",
-  },
-] as const;
+export const hostingNote = {
+  title: "Managed hosting or your own environment",
+  body: "Start with Yorkstead-managed hosting for updates, backups, and monitoring, or deploy in an environment you control. Every system is built to avoid vendor lock-in.",
+} as const;
+
+export const aboutContent = {
+  eyebrow: "About Yorkstead",
+  title: "Fix the work before selling the software.",
+  bio: "Yorkstead Systems was founded by Brandon York in Denver, Colorado, out of hands-on operations and manufacturing experience—production schedules, inventory, shipping, quality, CNC, and reporting. After watching companies pay for heavy ERP systems and still run the floor on spreadsheets, notes, and texts, Yorkstead was built around one question: what is actually making this job harder than it needs to be?",
+  principles: [
+    {
+      title: "Software is the tool, not the product",
+      body: "Sometimes the right answer is connecting existing tools, automating one step, or removing complexity rather than adding another system.",
+    },
+    {
+      title: "Smallest complete solution",
+      body: "Focus on the exact operational gap—cut wasted hours, keep numbers clean, and reduce mistakes without bloated features.",
+    },
+    {
+      title: "Independence, not dependence",
+      body: "Documented, maintainable systems with clear licensing and customer-owned data so your business stays in control.",
+    },
+  ],
+} as const;

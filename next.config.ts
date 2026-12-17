@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
     return [
       // Earlier cards pointed at /connect. Temporary so it can be repointed.
       { source: "/connect", destination: "/card", permanent: false },
+      { source: "/brandon-york.vcf", destination: "/card/vcard", permanent: true },
       ...retiredPublicPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

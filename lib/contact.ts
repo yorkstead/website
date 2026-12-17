@@ -58,7 +58,7 @@ export async function sendContactEmail(subjectLine: string, payload: ContactPayl
       from,
       to: recipient,
       replyTo: payload.email,
-      subject: `${subjectLine}: ${payload.name}${payload.company ? ` (${payload.company})` : ""}${productSuffix}`,
+      subject: `${subjectLine}: ${payload.name}${payload.company ? ` (${payload.company})` : ""}${productSuffix}`.replace(/[\r\n]+/g, " "),
       html: contactEmailHTML(subjectLine, payload),
     });
     return error ? { sent: false, reason: "failed" } : { sent: true };
