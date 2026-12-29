@@ -1,3 +1,11 @@
+# Active work — Cookieless visitor counts (Spec 064) — 2026-12-28
+
+- Branch: `feat/064-cookieless-visitor-counts` from `origin/main` (`61a177bea17548b54d438412f9b9f56fc496b836`). Spec: [`specs/064-cookieless-visitor-counts/`](../../specs/064-cookieless-visitor-counts/).
+- Changes: PostHog page views and one `contact_form_started` event, with no cookies and no field contents; `connect-src` allows the configured PostHog origin; privacy page updated.
+- Decision for Brandon: this is a narrow exception to the "do not re-add analytics" rule in `AGENTS.md`, which is unchanged here.
+- Verification: `bun run verify` PASS with stubbed fonts, and a browser check with intercepted requests. See the spec's `verification.md`.
+- Status: Draft PR. PostHog setting, Vercel variables, merge and production deployment are owner-gated.
+
 # Active work — Bound public form rate-limit cache (YS-SEC-001 / Spec 063) — 2026-12-17
 
 - Branch: `fix/063-bound-rate-limit-cache` from verified `origin/main` (`b32c2c5da1c63ddaa78642a1ab2baa62aef8409b`, after PR #171 merged). Spec: [`specs/063-bound-rate-limit-cache/`](../../specs/063-bound-rate-limit-cache/).

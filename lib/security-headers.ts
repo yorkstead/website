@@ -1,6 +1,9 @@
+import { visitorCountOrigin } from "./visitor-counts";
+
 type RuntimeEnvironment = "development" | "production" | "test" | undefined;
 
-export function contentSecurityPolicy(environment: RuntimeEnvironment = process.env.NODE_ENV) {
+export function contentSecurityPolicy(environment: RuntimeEnvironment = process.env.NODE_ENV, countHost = process.env.NEXT_PUBLIC_POSTHOG_HOST) {
+  const countOrigin = visitorCountOrigin(countHost);
   const development = environment === "development";
   return [
     "default-src 'self'",
@@ -9,7 +12,7 @@ export function contentSecurityPolicy(environment: RuntimeEnvironment = process.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
-    `connect-src 'self'${development ? " ws: wss:" : ""}`,
+    `connect-src 'self'${countOrigin ? ` ${countOrigin}` : ""}${development ? " ws: wss:" : ""}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "media-src 'self'",

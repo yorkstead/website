@@ -26,7 +26,7 @@ export function ContactForm() {
   const [state, action] = useActionState(submitContact, initialContactState);
 
   return (
-    <form action={action} className="space-y-5">
+    <form data-count-start action={action} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Name</Label>
