@@ -20,7 +20,7 @@ const sections = [
   },
   {
     title: "Tracking",
-    body: "This site doesn't use advertising trackers, analytics profiles or marketing cookies. The only thing it remembers in your browser is your light or dark theme choice.",
+    body: "This site doesn't use advertising trackers, visitor profiles or marketing cookies. We count visits with PostHog, an analytics service: which pages are viewed, the site you came from, basic browser and device details, and whether someone starts the contact form. We never send it what you type. PostHog sets no cookies here. It turns your IP address and browser details into a code that changes every day, so we can count visitors without following anyone from day to day. The only thing the site remembers in your browser is your light or dark theme choice.",
   },
   {
     title: "How we use it",
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen">
       <SiteHeader />
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">Privacy · updated December 2, 2026</div>
+        <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">Privacy · updated December 28, 2026</div>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Privacy</h1>
         <div className="mt-10 divide-y divide-border border-y border-border">
           {sections.map((section) => (
